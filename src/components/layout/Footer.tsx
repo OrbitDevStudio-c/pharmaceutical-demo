@@ -174,7 +174,7 @@ export default function Footer() {
             {/* Credit section for OrbitDev Studio */}
             <div className="flex flex-col sm:flex-row items-center gap-2">
               <span>Engineering Digital Excellence for Life Sciences · Crafted in India by</span>
-              <a href="https://devstudiooffical.netlify.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 shrink-0 hover:opacity-90 transition-opacity">
+              <a href="https://orbit-dev-studio.vercel.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 shrink-0 hover:opacity-90 transition-opacity">
                 <span className="relative w-6 h-6 rounded-md bg-white overflow-hidden">
                   <Image src="/images/brand/orbitdevstudio-mark.webp" alt="OrbitDev Studio Logo" fill sizes="24px" className="object-contain" />
                 </span>

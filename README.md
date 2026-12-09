@@ -1,6 +1,6 @@
 # NovaCure Pharma — Pharmaceutical Corporate Website Demo
 
-A multi-page corporate website for **NovaCure Pharma**, a fictional pharmaceutical company headquartered in Ahmedabad, India, with business offices in London and Boston. It is a demo built by [OrbitDevStudio](https://devstudiooffical.netlify.app/) to show a modern, accessible corporate website for the life-sciences sector.
+A multi-page corporate website for **NovaCure Pharma**, a fictional pharmaceutical company headquartered in Ahmedabad, India, with business offices in London and Boston. It is a demo built by [OrbitDevStudio](https://orbit-dev-studio.vercel.app/) to show a modern, accessible corporate website for the life-sciences sector.
 
 > **Demonstration only.** The company, people, products, brand names, facilities, addresses, statistics, development programmes, milestones and testimonials are all fictional. The site does not claim any real certification, regulatory approval, inspection outcome or clinical trial. Product datasheets are marked as demonstration documents. Forms do not send data anywhere.
 
@@ -41,8 +41,8 @@ Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open 
 
 | Route | Content |
 |-------|---------|
-| `/` | Home: hero, quality frameworks, about preview, product categories, why NovaCure, global presence map, R&D process, stats, partner testimonials, insights, and an enquiry section. |
-| `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 profiles in dialogs), milestones 2008–2026, 4 facilities in India, and the interactive global presence map. |
+| `/` | Home: hero, quality frameworks, about preview, product categories, why NovaCure, the original global network map (offices / supply network toggle), R&D process, stats, partner testimonials, insights, and an enquiry section. |
+| `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 text-only profile cards that open a detail dialog), milestones 2008–2026, 4 facilities in India, and the interactive global presence map. |
 | `/products` | Catalogue of 23 products in 7 categories. Search, filters for category, dosage form and therapeutic area (with counts), sorting, removable filter chips, and `?category=` deep links. |
 | `/products/[slug]` | Product overview, identification table, packaging and storage, documentation (downloadable PDF datasheet), related products, and an enquiry form pre-filled with the product. |
 | `/datasheets/[slug].pdf` | A real, generated PDF datasheet for every product, marked as a demonstration document. |
@@ -53,7 +53,7 @@ Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open 
 | `/legal/[slug]` | Demonstration disclaimer, privacy policy, terms of use, pharmacovigilance. |
 | `sitemap.xml`, `robots.txt` | Generated from the data files. |
 
-Navigation: Home, Company, Products, Research, Manufacturing, Global Presence, Insights, Contact. Desktop dropdowns open on hover and keyboard focus. The active section is highlighted. On mobile, a drawer with accordions closes on Esc and locks page scrolling.
+Navigation: Home, Company, Products, Research, Manufacturing, Global Presence, Insights, Contact. Desktop dropdowns open on hover and keyboard focus. The active page is highlighted; on `/about`, Global Presence takes over from Company while the map section is on screen. On mobile, a drawer with accordions closes on Esc and locks page scrolling.
 
 ---
 
@@ -81,7 +81,7 @@ src/
     ├── sections/             # Homepage sections
     ├── products/             # ProductCatalogue, ProductCard, ProductPack (SVG packs), CatalogueWithParams
     ├── forms/                # EnquiryForm, ContactFormWithParams
-    ├── maps/                 # PresenceMap (interactive world map)
+    ├── maps/                 # PresenceMap (interactive world map on /about)
     ├── people/               # PeopleGrid with profile dialogs
     ├── research/             # CapabilityTabs
     ├── providers/            # MotionProvider (reduced-motion support)
@@ -128,7 +128,8 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 - **`PageHero`:** `image`, `dark` or `light` hero with breadcrumbs.
 - **`SectionHeading`:** eyebrow, title and description, with alignment and tone options.
 - **`EnquiryForm`:** validated form with product and topic pre-fill and a demonstration confirmation state.
-- **`Portrait`:** shows a photo, or a monogram placeholder until real photography is available.
+- **`PeopleGrid`:** text-only leadership and research cards (no photos) with a profile dialog.
+- **`Portrait`:** monogram avatar, used for article authors.
 - **`DemoNotice`:** standard "fictional content" notice that links to the disclaimer.
 
 ---
@@ -145,10 +146,11 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 ## Known limitations
 
 - **Forms are not connected to a backend.** Enquiry and newsletter forms validate input and show a demonstration confirmation only.
-- **Portraits are placeholders:** people are shown with monogram cards; the `image` field in `people.ts` is ready for real photographs.
+- **No team photos:** leadership and research cards are intentionally text-only.
 - **Photography is illustrative:** a small set of generated lab images is reused across pages.
 - **Social links are placeholders** and are not rendered as links.
 - **Contact details are fictional:** emails use the reserved `.example` domain and phone numbers use ranges reserved for fiction.
+- **Homepage map:** the original homepage map component is kept as designed, including its own hard-coded pin positions and locations, which differ from the `/about` map data.
 - **Logo artwork:** only the "NC+" symbol is used, because the source logo image reads "NovaCare".
 
 ---
@@ -160,3 +162,13 @@ The site is hosted on Netlify. `netlify.toml` runs `npm run build` with the Next
 ---
 
 Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitDevStudio**
+
+---
+
+## Recent changes
+
+- Restored the original homepage Global Network map section.
+- Leadership ("An international executive team") and research team ("The scientists behind our formulations") cards no longer show pictures.
+- Fixed milestone timeline dots overlapping the year labels on the right-hand column.
+- Global Presence in the navbar is now highlighted (instead of Company) when viewing that section.
+- OrbitDevStudio credit now links to https://orbit-dev-studio.vercel.app/.

@@ -177,8 +177,8 @@ export default function AboutPage() {
             {milestones.map((m, i) => (
               <li key={m.year} className={`relative pl-14 md:pl-0 pb-12 last:pb-0 md:w-1/2 ${i % 2 === 0 ? "md:pr-14 md:text-right" : "md:ml-auto md:pl-14"}`}>
                 <span
-                  className={`absolute top-1 left-[11px] md:left-auto w-[17px] h-[17px] rounded-full bg-slate-950 border-[3px] border-teal-accent ${
-                    i % 2 === 0 ? "md:-right-[8.5px]" : "md:-left-[8.5px]"
+                  className={`absolute top-3 left-[11px] w-[17px] h-[17px] rounded-full bg-slate-950 border-[3px] border-teal-accent ${
+                    i % 2 === 0 ? "md:left-auto md:-right-[8.5px]" : "md:-left-[8.5px]"
                   }`}
                   aria-hidden="true"
                 />

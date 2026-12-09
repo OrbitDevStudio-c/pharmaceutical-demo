@@ -8,9 +8,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, type NavItem } from "@/data/navigation";
 
-function isActive(pathname: string, item: NavItem) {
+const PRESENCE_HREF = "/about#global-presence";
+
+/** Global Presence lives on /about, so it takes over from Company while that section is on screen. */
+function isActive(pathname: string, item: NavItem, inPresence: boolean) {
+  if (item.href === PRESENCE_HREF) return pathname === "/about" && inPresence;
   if (!item.match) return false;
-  return item.match === "/" ? pathname === "/" : pathname.startsWith(item.match);
+  if (item.match === "/") return pathname === "/";
+  if (item.match === "/about" && inPresence) return false;
+  return pathname.startsWith(item.match);
 }
 
 function Logo({ compact = false }: { compact?: boolean }) {
@@ -32,13 +38,22 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [inPresence, setInPresence] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+      const section = pathname === "/about" ? document.getElementById("global-presence") : null;
+      setInPresence(!!section && section.getBoundingClientRect().top < window.innerHeight * 0.4);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -80,7 +95,7 @@ export default function Header() {
             <nav aria-label="Main" className="hidden xl:block">
               <ul className="flex items-center gap-0.5 bg-slate-900/[0.04] p-1 rounded-full border border-slate-900/5">
                 {mainNav.map((item) => {
-                  const active = isActive(pathname, item);
+                  const active = isActive(pathname, item, inPresence);
                   return (
                     <li key={item.name} className="relative group">
                       <Link
@@ -175,7 +190,7 @@ export default function Header() {
             <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-4">
               <ul className="flex flex-col gap-1">
                 {mainNav.map((item) => {
-                  const active = isActive(pathname, item);
+                  const active = isActive(pathname, item, inPresence);
                   const open = expanded === item.name;
                   return (
                     <li key={item.name} className="border-b border-slate-100 last:border-0">

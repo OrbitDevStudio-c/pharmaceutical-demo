@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "contract manufacturing",
     "pharmaceutical website demo",
   ],
-  authors: [{ name: "OrbitDevStudio", url: "https://devstudiooffical.netlify.app/" }],
+  authors: [{ name: "OrbitDevStudio", url: "https://orbit-dev-studio.vercel.app/" }],
   openGraph: {
     title: "NovaCure Pharma | Advancing Pharmaceutical Science",
     description:
