@@ -3,14 +3,16 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Eye, Target, Sparkles, Award, ShieldAlert, FlaskConical } from "lucide-react";
+import { Eye, Target, Award, ShieldCheck, FlaskConical, Building2, ArrowRight } from "lucide-react";
+import ButtonLink from "../ui/ButtonLink";
+import { companyStats, mission, vision } from "@/data/company";
 import Container from "../ui/Container";
 
 export default function AboutPreview() {
   const values = [
-    { icon: Award, label: "Scientific Integrity", desc: "Rigorous trials and transparent bio-data reporting." },
-    { icon: ShieldAlert, label: "Patient Care First", desc: "Formulations built to maximize safety profiles." },
-    { icon: FlaskConical, label: "Modern Biotech", desc: "Adopting advanced computer-aided molecular synthesis." },
+    { icon: Award, label: "Scientific Integrity", desc: "Complete, reviewable records for every experiment." },
+    { icon: ShieldCheck, label: "Quality by Design", desc: "Risk-based development before scale-up." },
+    { icon: FlaskConical, label: "Formulation Science", desc: "Preformulation, delivery and stability expertise." },
   ];
 
   return (
@@ -33,13 +35,13 @@ export default function AboutPreview() {
             className="lg:col-span-7 flex flex-col items-start"
           >
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary mb-3 bg-primary-light px-3.5 py-1.5 rounded-full">
-              Corporate Insight
+              Company Overview
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
-              Pioneering Clinical Research & Advanced Therapeutics
+              Formulation Science, Built on Quality
             </h2>
             <p className="text-slate-600 font-medium leading-relaxed mb-8 max-w-2xl">
-              At NovaCure Pharma, we combine biological engineering with strict manufacturing standards to deliver reliable medical formulations. Our laboratories operate under WHO GMP and FDA compliance controls to ensure absolute molecular integrity.
+              Founded in Ahmedabad in 2008, NovaCure Pharma brings formulation development, analytical science and manufacturing together across four facilities in India, with offices in London and Boston supporting international partners.
             </p>
 
             {/* Mission & Vision Toggle Blocks */}
@@ -52,7 +54,7 @@ export default function AboutPreview() {
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 mb-1">Our Mission</h3>
                   <p className="text-xs text-slate-500 font-bold leading-relaxed">
-                    To deliver accessible, life-saving therapeutics using high-precision manufacturing.
+                    {mission}
                   </p>
                 </div>
               </div>
@@ -65,7 +67,7 @@ export default function AboutPreview() {
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900 mb-1">Our Vision</h3>
                   <p className="text-xs text-slate-500 font-bold leading-relaxed">
-                    To be the global benchmark for safety and innovation in biological therapeutics.
+                    {vision}
                   </p>
                 </div>
               </div>
@@ -83,7 +85,7 @@ export default function AboutPreview() {
                         <Icon className="w-4 h-4 text-primary" />
                         {v.label}
                       </div>
-                      <p className="text-[10.5px] text-slate-500 font-semibold leading-relaxed mt-1">
+                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-1">
                         {v.desc}
                       </p>
                     </div>
@@ -91,6 +93,10 @@ export default function AboutPreview() {
                 })}
               </div>
             </div>
+
+            <ButtonLink href="/about" variant="outline" className="mt-10">
+              Discover our company <ArrowRight className="w-4 h-4" />
+            </ButtonLink>
           </motion.div>
 
           {/* Right Column - Collage & Floating Badges */}
@@ -107,8 +113,8 @@ export default function AboutPreview() {
             {/* Main Image Collage Frame */}
             <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden shadow-2xl border border-slate-200/50 group">
               <Image
-                src="/images/about_healthcare.png"
-                alt="NovaCure clinical scientists working in cleanroom"
+                src="/images/photos/lab-scientists.webp"
+                alt="Scientists working in a NovaCure development laboratory"
                 fill
                 sizes="(max-width: 1024px) 100vw, 35vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -123,11 +129,11 @@ export default function AboutPreview() {
               className="absolute -top-4 left-4 sm:-top-6 sm:-left-6 z-20 glass-panel p-4 sm:p-5 rounded-2xl shadow-xl flex items-center gap-3 sm:gap-4 max-w-[240px] sm:max-w-xs border border-white/60"
             >
               <div className="w-10 h-10 rounded-xl bg-teal-accent/10 text-teal-accent flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5" />
+                <Building2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider">Purity Standard</p>
-                <p className="text-lg font-extrabold text-teal-accent leading-none mt-0.5">99.98%</p>
+                <p className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider">Facilities in India</p>
+                <p className="text-lg font-extrabold text-teal-accent leading-none mt-0.5">{companyStats.facilitiesInIndia}</p>
               </div>
             </motion.div>
 
@@ -140,8 +146,8 @@ export default function AboutPreview() {
                 <Target className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider">Clinical Trials</p>
-                <p className="text-xs font-bold text-slate-500 mt-0.5">Phase I-III Studies</p>
+                <p className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider">Development Lifecycle</p>
+                <p className="text-xs font-bold text-slate-500 mt-0.5">Preformulation to tech transfer</p>
               </div>
             </motion.div>
           </motion.div>

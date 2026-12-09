@@ -7,7 +7,7 @@
   --color-teal-accent: #0D9488;
   --color-teal-dark: #0F766E;
   --color-teal-light: #F0FDFA;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   
   --animate-float-slow: float-slow 12s ease-in-out infinite;
   --animate-float-medium: float-medium 8s ease-in-out infinite;
@@ -54,7 +54,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -85,7 +85,15 @@ body {
   opacity: 0.6;
 }
 
-/* Awwwards Glassmorphism Card Style */
+/* Glass button / chip style (used by Button variant="glass") */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Glassmorphism card style */
 .glass-panel {
   background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(20px);
@@ -155,10 +163,16 @@ body {
   color: #0A66C2;
 }
 
-/* Body scroll lock utility when mobile menu drawer is active */
-.overflow-hidden-mobile {
-  overflow: hidden !important;
-  height: 100vh !important;
-  position: fixed !important;
-  width: 100% !important;
+/* Respect reduced-motion preferences for CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

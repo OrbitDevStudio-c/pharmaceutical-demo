@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NovaCure Pharma — Pharmaceutical Corporate Website Demo
 
-## Getting Started
+A multi-page corporate website for **NovaCure Pharma**, a fictional pharmaceutical company headquartered in Ahmedabad, India, with business offices in London and Boston. It is a demo built by [OrbitDevStudio](https://devstudiooffical.netlify.app/) to show a modern, accessible corporate website for the life-sciences sector.
 
-First, run the development server:
+> **Demonstration only.** The company, people, products, brand names, facilities, addresses, statistics, development programmes, milestones and testimonials are all fictional. The site does not claim any real certification, regulatory approval, inspection outcome or clinical trial. Product datasheets are marked as demonstration documents. Forms do not send data anywhere.
+
+---
+
+## Tech stack
+
+| Area       | Tool                                                                    |
+| ---------- | ----------------------------------------------------------------------- |
+| Framework  | Next.js 16.2 (App Router, Turbopack), React 19.2, TypeScript            |
+| Styling    | Tailwind CSS v4 (theme tokens in `src/app/globals.css`, no config file) |
+| Font       | Inter via `next/font/google`                                            |
+| Animation  | framer-motion 12 (respects `prefers-reduced-motion`)                    |
+| Icons      | lucide-react                                                            |
+| Hosting    | Netlify (`@netlify/plugin-nextjs`, see `netlify.toml`)                  |
+
+No runtime dependencies were added for the multi-page expansion. The PDF datasheets come from a small built-in generator (`src/lib/datasheet-pdf.ts`).
+
+> **Note:** Next.js 16 has breaking changes compared with older versions. Read the guides in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
+
+---
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (all pages are statically generated)
+npm run start    # serve the production build
+npm run lint     # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open Graph tags and the sitemap use the live domain.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Route | Content |
+|-------|---------|
+| `/` | Home: hero, quality frameworks, about preview, product categories, why NovaCure, global presence map, R&D process, stats, partner testimonials, insights, and an enquiry section. |
+| `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 profiles in dialogs), milestones 2008–2026, 4 facilities in India, and the interactive global presence map. |
+| `/products` | Catalogue of 23 products in 7 categories. Search, filters for category, dosage form and therapeutic area (with counts), sorting, removable filter chips, and `?category=` deep links. |
+| `/products/[slug]` | Product overview, identification table, packaging and storage, documentation (downloadable PDF datasheet), related products, and an enquiry form pre-filled with the product. |
+| `/datasheets/[slug].pdf` | A real, generated PDF datasheet for every product, marked as a demonstration document. |
+| `/research` | R&D overview, 5 capability areas (tabs), 7 therapeutic areas, a 7-stage development lifecycle, an illustrative pipeline of 7 programmes (stated as not clinical trials), and the research team. |
+| `/manufacturing` | Dosage-form capabilities, 6 infrastructure areas, an 8-step process flow, quality philosophy and 10 quality-system elements, a testing table, and a section that explains certifications and standards honestly. |
+| `/insights`, `/insights/[slug]` | Four articles with author, date and read time. |
+| `/contact` | Enquiry form (pre-filled from `?product=` and `?topic=`), next steps, a pharmacovigilance notice, offices and facilities. |
+| `/legal/[slug]` | Demonstration disclaimer, privacy policy, terms of use, pharmacovigilance. |
+| `sitemap.xml`, `robots.txt` | Generated from the data files. |
 
-To learn more about Next.js, take a look at the following resources:
+Navigation: Home, Company, Products, Research, Manufacturing, Global Presence, Insights, Contact. Desktop dropdowns open on hover and keyboard focus. The active section is highlighted. On mobile, a drawer with accordions closes on Esc and locks page scrolling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                      # Routes (see table above), layout, sitemap, robots, 404
+│   └── datasheets/[file]/route.ts   # Static PDF datasheet route
+├── data/                     # All content: edit these to change the site
+│   ├── company.ts            # Company facts, stats, mission/vision, values, milestones, offices, map pins
+│   ├── people.ts             # Leadership and research team
+│   ├── facilities.ts         # Facilities in India
+│   ├── products.ts           # Categories, therapeutic areas, 23 products, helpers
+│   ├── research.ts           # Capabilities, therapeutic areas, lifecycle, pipeline
+│   ├── manufacturing.ts      # Capabilities, infrastructure, process, quality, testing, frameworks
+│   ├── insights.ts           # Articles
+│   ├── legal.ts              # Legal pages
+│   └── navigation.ts         # Header and footer navigation
+├── lib/
+│   ├── site.ts               # Site URL and the pageMetadata() helper (title, canonical, OG, Twitter)
+│   └── datasheet-pdf.ts      # Dependency-free PDF writer for product datasheets
+└── components/
+    ├── layout/               # Header, Footer
+    ├── sections/             # Homepage sections
+    ├── products/             # ProductCatalogue, ProductCard, ProductPack (SVG packs), CatalogueWithParams
+    ├── forms/                # EnquiryForm, ContactFormWithParams
+    ├── maps/                 # PresenceMap (interactive world map)
+    ├── people/               # PeopleGrid with profile dialogs
+    ├── research/             # CapabilityTabs
+    ├── providers/            # MotionProvider (reduced-motion support)
+    └── ui/                   # Button, ButtonLink, Container, PageHero, SectionHeading, Breadcrumbs,
+                              # Reveal, Portrait, DemoNotice
+public/images/
+├── photos/                   # Optimised WebP photography (illustrative)
+├── brand/                    # NovaCure mark, OrbitDevStudio mark
+├── og-default.jpg            # Default Open Graph image (1200×630)
+└── world-map.svg             # CC BY-SA 3.0, attribution shown under the map
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Design system
+
+### Colours
+
+Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwind classes (`bg-primary`, `text-teal-accent`, …).
+
+| Token | Hex | Used for |
+|-------|-----|----------|
+| `primary` | `#0A66C2` | Main brand blue: buttons, links, active states |
+| `primary-dark` | `#0854A0` | Hover state of primary |
+| `primary-light` | `#EBF4FC` | Background of blue labels and icons |
+| `teal-accent` | `#0D9488` | Secondary accent: highlights, checkmarks, gradient end |
+| `teal-dark` | `#0F766E` | Teal text on light backgrounds |
+| `teal-light` | `#F0FDFA` | Background of teal labels |
+
+- **Neutrals:** Tailwind `slate`. Dark sections and heroes use `slate-950`.
+- **Therapeutic-area accents:** each area has one colour, used on product packs, cards and tags (`areaColors` in `ProductPack.tsx`).
+- **Notices:** amber for demonstration and safety notices.
+
+### Typography, shape and motion
+
+- **Type:** Inter. Headings use `font-extrabold tracking-tight`; eyebrow labels are small uppercase tracked text.
+- **Shape:** `rounded-full` buttons and pills, `rounded-3xl` cards, `max-w-7xl` container.
+- **Motion:** gentle fade-in on scroll (`Reveal`), card hover lifts, map route animation. Everything respects the reduced-motion setting.
+- **Utilities in `globals.css`:** `.bg-dot-grid(-dark)`, `.glass`, `.glass-panel(-dark)`, `.border-glow`, `.glow-blob`, and `scroll-padding-top` for the fixed header.
+
+### Reusable components
+
+- **`ButtonLink` / `Button`:** both use `buttonClasses()` from `button-styles.ts`. Variants: `primary`, `secondary`, `outline`, `glass`, `light`, `ghost-light`.
+- **`PageHero`:** `image`, `dark` or `light` hero with breadcrumbs.
+- **`SectionHeading`:** eyebrow, title and description, with alignment and tone options.
+- **`EnquiryForm`:** validated form with product and topic pre-fill and a demonstration confirmation state.
+- **`Portrait`:** shows a photo, or a monogram placeholder until real photography is available.
+- **`DemoNotice`:** standard "fictional content" notice that links to the disclaimer.
+
+---
+
+## Accessibility and SEO
+
+- Skip link, semantic landmarks, keyboard-accessible dropdowns, ARIA tabs, native `<dialog>` profiles, and visible focus states.
+- Every page has its own title, description, canonical URL, and Open Graph and Twitter metadata.
+- Product, insight and legal pages are statically generated with `generateStaticParams`; unknown slugs return 404.
+- `sitemap.xml` and `robots.txt` are generated.
+
+---
+
+## Known limitations
+
+- **Forms are not connected to a backend.** Enquiry and newsletter forms validate input and show a demonstration confirmation only.
+- **Portraits are placeholders:** people are shown with monogram cards; the `image` field in `people.ts` is ready for real photographs.
+- **Photography is illustrative:** a small set of generated lab images is reused across pages.
+- **Social links are placeholders** and are not rendered as links.
+- **Contact details are fictional:** emails use the reserved `.example` domain and phone numbers use ranges reserved for fiction.
+- **Logo artwork:** only the "NC+" symbol is used, because the source logo image reads "NovaCare".
+
+---
+
+## Deployment
+
+The site is hosted on Netlify. `netlify.toml` runs `npm run build` with the Next.js runtime plugin (`@netlify/plugin-nextjs`).
+
+---
+
+Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitDevStudio**

@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Activity, BarChart2 } from "lucide-react";
+import { Activity, ArrowRight, BarChart2 } from "lucide-react";
 import Container from "../ui/Container";
+import ButtonLink from "../ui/ButtonLink";
 
 export default function ResearchInnovation() {
   const [activeStep, setActiveStep] = useState(0);
@@ -12,24 +13,24 @@ export default function ResearchInnovation() {
 
   const timelineSteps = [
     {
-      phase: "Phase 1: Discovery & Design",
-      desc: "Target selection, molecular design, and computer-aided drug synthesis simulation using advanced computational bio-models.",
-      detail: "Using proprietary algorithms, we screen thousands of potential protein-binding ligands in hours instead of months.",
+      phase: "Preformulation & Design",
+      desc: "Characterising solubility, solid form, particle properties and excipient compatibility before formulation begins.",
+      detail: "Thermal analysis, X-ray powder diffraction and stress-stability screens flag risks early.",
     },
     {
-      phase: "Phase 2: Pre-Clinical Testing",
-      desc: "In-vitro evaluation of pharmacokinetics, biological safety profiles, and molecular toxicity thresholds.",
-      detail: "Cell culture and organ-on-a-chip setups validate initial toxicity indexes before active trials.",
+      phase: "Formulation Development",
+      desc: "Designing prototype formulations and processes, then defining robust ranges with designed experiments.",
+      detail: "Critical quality attributes such as dissolution, hardness and content uniformity guide every decision.",
     },
     {
-      phase: "Phase 3: Clinical Trials",
-      desc: "Phase I-III patient trials monitoring compound efficacy, dosage levels, and safety validation across partner hospitals.",
-      detail: "Double-blind studies conducted with international clinical organizations to guarantee objective results.",
+      phase: "Analytical & Stability Evaluation",
+      desc: "Validated stability-indicating methods and ICH-based stability studies support shelf life and packaging.",
+      detail: "Long-term, intermediate and accelerated conditions cover markets across multiple climatic zones.",
     },
     {
-      phase: "Phase 4: Regulatory Launch",
-      desc: "WHO GMP compliant production line setup, dossier filings with FDA/EMA, and global logistics readiness.",
-      detail: "Production lines are scaled using automated sterile isolators and integrated cold-chain labeling systems.",
+      phase: "Technology Transfer",
+      desc: "Scale-up through the Hyderabad pilot plant and transfer to commercial manufacturing in Vadodara.",
+      detail: "Transfer packages define critical process parameters, equipment equivalence and acceptance criteria.",
     },
   ];
 
@@ -51,8 +52,8 @@ export default function ResearchInnovation() {
             {/* Laboratory Image with absolute glow layer */}
             <div className="relative w-full aspect-[4/3] rounded-[32px] overflow-hidden shadow-2xl border border-slate-200/50 group">
               <Image
-                src="/images/research_laboratory.png"
-                alt="High-tech drug development equipment"
+                src="/images/photos/research-analytical.webp"
+                alt="Analytical development laboratory"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-103"
@@ -65,10 +66,10 @@ export default function ResearchInnovation() {
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-2">
                   <BarChart2 className="w-4 h-4 text-teal-accent" />
-                  Bioavailability vs Time (Hrs)
+                  Illustrative dissolution profile
                 </span>
                 <span className="text-[9px] font-bold text-teal-accent bg-teal-accent/10 px-2 py-0.5 rounded">
-                  Compound: NV-402
+                  Programme NCR-211
                 </span>
               </div>
               
@@ -82,7 +83,7 @@ export default function ResearchInnovation() {
                   
                   {/* Curve path representing bioavailability rise/fall */}
                   <motion.path
-                    d="M 0,38 Q 25,5 45,18 T 100,35"
+                    d="M 0,38 C 18,30 32,12 55,7 S 85,4 100,4"
                     fill="none"
                     stroke="url(#grad)"
                     strokeWidth="1.2"
@@ -93,8 +94,8 @@ export default function ResearchInnovation() {
                   />
 
                   {/* Pulsing coordinate circle on graph */}
-                  <circle cx="45" cy="18" r="1.5" fill="#0d9488" />
-                  <circle cx="45" cy="18" r="3" fill="none" stroke="#0d9488" strokeWidth="0.5" className="animate-ping origin-center" />
+                  <circle cx="55" cy="7" r="1.5" fill="#0d9488" />
+                  <circle cx="55" cy="7" r="3" fill="none" stroke="#0d9488" strokeWidth="0.5" />
 
                   <defs>
                     <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -106,10 +107,10 @@ export default function ResearchInnovation() {
                 </svg>
               </div>
               <div className="flex justify-between text-[9px] font-bold text-slate-500 uppercase tracking-wider">
-                <span>0h</span>
-                <span>4h (Peak Absorption)</span>
-                <span>12h</span>
-                <span>24h</span>
+                <span>0 h</span>
+                <span>4 h</span>
+                <span>8 h</span>
+                <span>12 h · % released</span>
               </div>
             </div>
           </motion.div>
@@ -126,10 +127,10 @@ export default function ResearchInnovation() {
               Development Lifecycle
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
-              Accelerating Drug Development Story
+              From Molecule to Manufacturable Medicine
             </h2>
             <p className="text-slate-600 font-medium leading-relaxed mb-8 max-w-xl">
-              We leverage advanced biochemical synthesis pathways to speed up the translation of molecule designs into approved, safe patient medications.
+              A structured development lifecycle takes each product from preformulation through formulation, analytical evaluation and stability assessment to commercial readiness.
             </p>
 
             {/* Timeline selector layout */}
@@ -137,51 +138,57 @@ export default function ResearchInnovation() {
               {timelineSteps.map((step, index) => {
                 const isActive = activeStep === index;
                 return (
-                  <div
-                    key={index}
+                  <button
+                    type="button"
+                    key={step.phase}
                     onClick={() => setActiveStep(index)}
-                    className={`p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex gap-4 ${
+                    aria-expanded={isActive}
+                    className={`p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex gap-4 text-left w-full ${
                       isActive
                         ? "bg-slate-50 border-slate-200 shadow-sm"
                         : "bg-transparent border-transparent hover:bg-slate-50/50"
                     }`}
                   >
-                    <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                    <span className={`w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold transition-colors ${
                       isActive ? "bg-primary border-primary text-white" : "border-slate-300 text-slate-400"
                     }`}>
                       {index + 1}
-                    </div>
+                    </span>
                     
-                    <div className="flex-1">
-                      <h4 className="text-sm font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                    <span className="flex-1 block">
+                      <span className="text-sm font-extrabold text-slate-900 mb-1 flex items-center gap-2">
                         {step.phase}
-                        {isActive && <Activity className="w-3.5 h-3.5 text-primary animate-pulse" />}
-                      </h4>
-                      <p className="text-xs text-slate-500 font-bold leading-relaxed">
+                        {isActive && <Activity className="w-3.5 h-3.5 text-primary" />}
+                      </span>
+                      <span className="block text-sm text-slate-600 leading-relaxed">
                         {step.desc}
-                      </p>
+                      </span>
                       
                       {/* Expanded Active Detail */}
                       <AnimatePresence>
                         {isActive && (
-                          <motion.div
+                          <motion.span
                             initial={{ height: 0, opacity: 0, marginTop: 0 }}
                             animate={{ height: "auto", opacity: 1, marginTop: 12 }}
                             exit={{ height: 0, opacity: 0, marginTop: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="overflow-hidden border-t border-slate-200/60 pt-3"
+                            className="block overflow-hidden border-t border-slate-200/60 pt-3"
                           >
-                            <p className="text-[11px] text-slate-600 font-medium leading-relaxed italic">
+                            <span className="block text-xs text-slate-600 leading-relaxed">
                               {step.detail}
-                            </p>
-                          </motion.div>
+                            </span>
+                          </motion.span>
                         )}
                       </AnimatePresence>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 );
               })}
             </div>
+
+            <ButtonLink href="/research" variant="outline" className="mt-8">
+              Explore research & development <ArrowRight className="w-4 h-4" />
+            </ButtonLink>
           </motion.div>
 
         </div>

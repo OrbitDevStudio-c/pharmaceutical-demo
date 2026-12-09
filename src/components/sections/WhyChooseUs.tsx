@@ -2,8 +2,9 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Microscope, Globe, Award, ShieldCheck, FlaskConical, Clock } from "lucide-react";
+import { Microscope, Globe, Award, ShieldCheck, FlaskConical, Headset } from "lucide-react";
 import Container from "../ui/Container";
+import ButtonLink from "../ui/ButtonLink";
 
 export default function WhyChooseUs() {
   const containerVariants = {
@@ -32,14 +33,14 @@ export default function WhyChooseUs() {
       <Container className="relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto mb-20">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary mb-3 bg-primary-light px-3.5 py-1.5 rounded-full">
-            Our Edge
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-4 bg-primary-light px-3.5 py-1.5 rounded-full">
+            Why NovaCure
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
             Setting the Benchmark in Global Healthcare
           </h2>
-          <p className="text-slate-500 text-sm mt-4 font-medium leading-relaxed">
-            At NovaCure, our dedication to patient care drives us to maintain high-quality controls across research, development, and logistics.
+          <p className="text-slate-600 mt-4 leading-relaxed">
+            Partners work with NovaCure for scientific depth in development, disciplined manufacturing and transparent technical documentation.
           </p>
         </div>
 
@@ -62,17 +63,19 @@ export default function WhyChooseUs() {
                 <Microscope className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900 mb-2">Advanced Research & Bio-Modeling</h3>
-                <p className="text-slate-500 text-xs font-bold leading-relaxed max-w-lg">
-                  Our state-of-the-art biological labs utilize computer-aided molecular modeling and genomics to identify effective therapeutic targets, speeding up generic oncology and immunology formulations.
+                <h3 className="text-lg font-extrabold text-slate-900 mb-2">Research-Led Development</h3>
+                <p className="text-slate-600 text-sm leading-relaxed max-w-lg">
+                  Preformulation, formulation and analytical scientists at the Hyderabad R&D Centre use risk-based development and designed experiments to build robust formulations that scale reliably to commercial manufacture.
                 </p>
               </div>
             </div>
             {/* Visual element representing molecular structure */}
-            <div className="mt-8 pt-6 border-t border-slate-200/40 flex gap-4 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
-              <span>🧬 Genomics</span>
-              <span>🔬 High-Throughput Screening</span>
-              <span>💻 In-Silico Testing</span>
+            <div className="mt-8 pt-6 border-t border-slate-200/40 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              {["Preformulation", "Drug Delivery", "Stability Science"].map((t) => (
+                <span key={t} className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-accent" /> {t}
+                </span>
+              ))}
             </div>
           </motion.div>
 
@@ -86,9 +89,9 @@ export default function WhyChooseUs() {
               <Globe className="w-5.5 h-5.5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 mb-2">Global Distribution Network</h3>
-              <p className="text-slate-500 text-[11px] font-bold leading-relaxed">
-                An optimized cold-chain and dry-freight logistics network delivering therapies to 25+ countries reliably.
+              <h3 className="text-base font-extrabold text-slate-900 mb-2">Global Partner Network</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Supply and licensing partnerships across 25+ markets, supported by temperature-controlled distribution practices.
               </p>
             </div>
           </motion.div>
@@ -103,9 +106,9 @@ export default function WhyChooseUs() {
               <Award className="w-5.5 h-5.5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 mb-2">WHO GMP Manufacturing</h3>
-              <p className="text-slate-500 text-[11px] font-bold leading-relaxed">
-                High-grade production labs operating under WHO GMP guidelines and strict US FDA compliance controls.
+              <h3 className="text-base font-extrabold text-slate-900 mb-2">GMP-Aligned Manufacturing</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Oral solid, liquid and topical production in Vadodara, run under documented practices modelled on WHO GMP principles.
               </p>
             </div>
           </motion.div>
@@ -121,8 +124,8 @@ export default function WhyChooseUs() {
             </div>
             <div>
               <h3 className="text-base font-extrabold text-slate-900 mb-2">Affordable Access</h3>
-              <p className="text-slate-500 text-[11px] font-bold leading-relaxed">
-                Combining clinical efficiency with smart operations to provide premium-grade medication at fair rates.
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Efficient processes and dependable supply that help partners provide quality medicines at accessible prices.
               </p>
             </div>
           </motion.div>
@@ -137,9 +140,9 @@ export default function WhyChooseUs() {
               <FlaskConical className="w-5.5 h-5.5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 mb-2">Expert Clinical Team</h3>
-              <p className="text-slate-500 text-[11px] font-bold leading-relaxed">
-                Led by PhD researchers and medical experts focused on bio-chemistry and oncology breakthroughs.
+              <h3 className="text-base font-extrabold text-slate-900 mb-2">Experienced Scientific Team</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                More than 120 scientists, led by specialists in formulation, analytical science, stability and quality.
               </p>
             </div>
           </motion.div>
@@ -152,24 +155,18 @@ export default function WhyChooseUs() {
           >
             <div className="flex gap-5 items-start">
               <div className="w-14 h-14 rounded-2xl bg-slate-800 text-teal-accent border border-slate-700 flex items-center justify-center shrink-0 shadow-inner group-hover:rotate-12 transition-transform duration-500">
-                <Clock className="w-6 h-6" />
+                <Headset className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-extrabold text-white mb-1">Corporate Client Liaison & Pharmacovigilance</h3>
-                <p className="text-slate-400 text-xs font-bold leading-relaxed max-w-2xl">
-                  Our clinical response desks operate around the clock to support hospitals, medical distributors, and pharmacies with shipment dispatch status, stability certificate audits, and adverse effect logs.
+                <h3 className="text-lg font-extrabold text-white mb-1">Partner Support & Technical Documentation</h3>
+                <p className="text-slate-400 text-sm leading-relaxed max-w-2xl">
+                  Business development, quality and pharmacovigilance teams support partners with technical documentation, quality agreements, product queries and safety reporting processes.
                 </p>
               </div>
             </div>
-            <a href="#contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-3 rounded-full bg-teal-accent text-white font-extrabold text-xs shadow-md shadow-teal-accent/15 cursor-pointer shrink-0 hover:bg-teal-dark transition-colors duration-300"
-              >
-                Reach Support
-              </motion.button>
-            </a>
+            <ButtonLink href="/contact" variant="secondary" size="sm" className="shrink-0 px-6 py-3">
+              Contact Partner Support
+            </ButtonLink>
           </motion.div>
         </motion.div>
       </Container>

@@ -1,5 +1,4 @@
-import React from "react";
-import Header from "@/components/sections/Header";
+import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import TrustedBy from "@/components/sections/TrustedBy";
 import AboutPreview from "@/components/sections/AboutPreview";
@@ -11,26 +10,28 @@ import Stats from "@/components/sections/Stats";
 import Testimonials from "@/components/sections/Testimonials";
 import News from "@/components/sections/News";
 import ContactCTA from "@/components/sections/ContactCTA";
-import Footer from "@/components/sections/Footer";
+
+export const metadata: Metadata = {
+  title: { absolute: "NovaCure Pharma | Advancing Pharmaceutical Science" },
+  description:
+    "NovaCure Pharma (a fictional demonstration company) develops and manufactures oral, liquid and topical formulations from India for partners in 25+ markets.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main className="flex-1">
-        <Hero />
-        <TrustedBy />
-        <AboutPreview />
-        <ProductCategories />
-        <WhyChooseUs />
-        <WorldMap />
-        <ResearchInnovation />
-        <Stats />
-        <Testimonials />
-        <News />
-        <ContactCTA />
-      </main>
-      <Footer />
+      <Hero />
+      <TrustedBy />
+      <AboutPreview />
+      <ProductCategories />
+      <WhyChooseUs />
+      <WorldMap />
+      <ResearchInnovation />
+      <Stats />
+      <Testimonials />
+      <News />
+      <ContactCTA />
     </>
   );
 }

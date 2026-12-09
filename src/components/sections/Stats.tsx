@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Container from "../ui/Container";
+import { companyStats } from "@/data/company";
 
 function AnimatedCounter({ value, duration = 1.5 }: { value: number; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -34,10 +35,10 @@ function AnimatedCounter({ value, duration = 1.5 }: { value: number; duration?: 
 
 export default function Stats() {
   const statsList = [
-    { target: 20, suffix: "+", label: "Years of Experience" },
-    { target: 150, suffix: "+", label: "Approved Formulations" },
-    { target: 25, suffix: "+", label: "Countries Supplied" },
-    { target: 10, suffix: "M+", label: "Patients Served" },
+    { target: companyStats.yearsOfOperation, suffix: "", label: "Years Since 2008" },
+    { target: companyStats.formulationsDeveloped, suffix: "+", label: "Formulations Developed" },
+    { target: companyStats.partnerMarkets, suffix: "+", label: "Partner Markets" },
+    { target: companyStats.employees, suffix: "+", label: "Team Members" },
   ];
 
   return (
@@ -56,7 +57,7 @@ export default function Stats() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
           {statsList.map((stat, idx) => (
             <motion.div
-              key={idx}
+              key={stat.label}
               initial={{ opacity: 0, scale: 0.92, y: 30 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
@@ -71,12 +72,13 @@ export default function Stats() {
                 <span className="text-teal-accent">{stat.suffix}</span>
               </div>
               
-              <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mt-4">
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.14em] mt-4">
                 {stat.label}
               </p>
             </motion.div>
           ))}
         </div>
+        <p className="mt-10 text-center text-[11px] text-slate-500">Illustrative figures for a fictional demonstration company.</p>
       </Container>
     </section>
   );
