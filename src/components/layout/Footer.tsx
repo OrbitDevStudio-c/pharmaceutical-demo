@@ -26,11 +26,12 @@ const socials = [
 function FooterColumn({ title, links }: { title: string; links: { name: string; href: string }[] }) {
   return (
     <div>
-      <h4 className="text-xs font-bold text-white uppercase tracking-[0.12em] mb-5">{title}</h4>
+      <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.18em] mb-5">{title}</h4>
       <ul className="flex flex-col gap-3 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-slate-400 hover:text-white transition-colors">
+            <Link href={link.href} className="group inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+              <span className="h-px w-0 bg-teal-300 transition-all duration-300 group-hover:w-3" aria-hidden="true" />
               {link.name}
             </Link>
           </li>
@@ -52,32 +53,82 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-20 pb-8 relative overflow-hidden">
-      <div className="absolute inset-0 bg-dot-grid-dark opacity-10 pointer-events-none select-none" />
+    <footer className="relative overflow-hidden bg-navy-deep text-slate-400 pt-20 sm:pt-24 pb-8">
+      <div className="absolute inset-0 bg-navy-glow opacity-80 pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-0 bg-grid-fine-dark opacity-40 fade-bottom pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent" aria-hidden="true" />
+      <p
+        className="absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 whitespace-nowrap text-[22vw] font-extrabold tracking-[-0.06em] leading-none text-white/[0.025] select-none pointer-events-none"
+        aria-hidden="true"
+      >
+        NovaCure
+      </p>
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-slate-900">
+        {/* Statement + newsletter */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-16 border-b border-white/10">
+          <div className="lg:col-span-7">
+            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-teal-300">NovaCure Pharma</p>
+            <p className="mt-5 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+              Advancing <span className="text-gradient-light">pharmaceutical science</span>, from India to partners worldwide.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-6">
+              <p className="text-sm font-bold text-white">Scientific insights newsletter</p>
+              <p className="mt-1 text-sm">Quarterly articles on formulation science, quality and manufacturing.</p>
+              {subscribed ? (
+                <p className="mt-4 flex items-start gap-2 text-sm text-emerald-400" role="status">
+                  <Check className="w-4 h-4 mt-0.5 shrink-0" />
+                  Demonstration only: {email} has not been subscribed and no email will be sent.
+                </p>
+              ) : (
+                <form onSubmit={handleSubscribe} className="relative mt-4">
+                  <label htmlFor="footer-email" className="sr-only">Email address</label>
+                  <input
+                    id="footer-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    placeholder="name@organisation.com"
+                    className="w-full bg-navy/80 border border-white/10 rounded-full py-3.5 pl-5 pr-36 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition"
+                  />
+                  <button
+                    type="submit"
+                    className="group absolute right-1.5 top-1.5 bottom-1.5 px-4 rounded-full bg-brand-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    aria-label="Subscribe (demonstration)"
+                  >
+                    Subscribe <Send className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 py-14 border-b border-white/10">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-6">
             <Link href="/" className="flex items-center gap-3 w-fit" aria-label="NovaCure Pharma home">
-              <span className="relative w-11 h-11 rounded-xl bg-white overflow-hidden">
-                <Image src="/images/brand/novacure-mark.webp" alt="" fill sizes="44px" className="object-contain p-0.5" />
+              <span className="relative w-12 h-12 rounded-2xl bg-white overflow-hidden shadow-[0_10px_30px_-10px_rgba(45,212,191,0.4)]">
+                <Image src="/images/brand/novacure-mark.webp" alt="" fill sizes="48px" className="object-contain p-0.5" />
               </span>
               <span className="leading-none">
                 <span className="block text-xl font-extrabold tracking-tight text-white">NovaCure</span>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mt-1">Pharma</span>
+                <span className="block text-[10px] font-bold uppercase tracking-[0.24em] text-teal-300 mt-1">Pharma</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed max-w-sm">{company.footerSummary}</p>
             <div>
-              <div className="flex gap-3">
+              <div className="flex gap-2.5">
                 {socials.map((s) => (
                   <span
                     key={s.name}
                     role="img"
                     aria-label={`${s.name} (placeholder: no account in this demo)`}
                     title="Social channels are placeholders in this demonstration"
-                    className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500"
+                    className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-400"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                       <path d={s.path} />
@@ -85,7 +136,7 @@ export default function Footer() {
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] text-slate-600">Social channels are placeholders in this demonstration.</p>
+              <p className="mt-2 text-[11px] text-slate-500">Social channels are placeholders in this demonstration.</p>
             </div>
           </div>
 
@@ -101,22 +152,22 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold text-white uppercase tracking-[0.12em] mb-5">Contact</h4>
+            <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.18em] mb-5">Contact</h4>
             <ul className="flex flex-col gap-4 text-sm">
               <li className="flex gap-2.5">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
                 <span>{hq.address}</span>
               </li>
               <li className="flex gap-2.5">
-                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
                 <span className="break-all">{hq.email}</span>
               </li>
               <li className="flex gap-2.5">
-                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
                 <span>{offices[1].phone} (London)</span>
               </li>
               <li>
-                <Link href="/contact" className="font-semibold text-white hover:text-teal-300">
+                <Link href="/contact" className="font-semibold text-white hover:text-teal-300 transition-colors">
                   All offices &rarr;
                 </Link>
               </li>
@@ -124,45 +175,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Newsletter + disclaimer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-10 border-b border-slate-900">
-          <div className="lg:col-span-5">
-            <h4 className="text-xs font-bold text-white uppercase tracking-[0.12em] mb-2">Scientific insights newsletter</h4>
-            <p className="text-sm mb-4">Quarterly articles on formulation science, quality and manufacturing.</p>
-            {subscribed ? (
-              <p className="flex items-start gap-2 text-sm text-emerald-400" role="status">
-                <Check className="w-4 h-4 mt-0.5 shrink-0" />
-                Demonstration only: {email} has not been subscribed and no email will be sent.
-              </p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="relative max-w-md">
-                <label htmlFor="footer-email" className="sr-only">Email address</label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="name@organisation.com"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-full py-3.5 pl-5 pr-14 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1.5 top-1.5 w-10 h-10 rounded-full bg-primary hover:bg-primary-dark text-white flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label="Subscribe (demonstration)"
-                >
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-          </div>
-          <div className="lg:col-span-7">
-            <div className="flex gap-3 rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-              <Info className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="text-xs font-bold text-white uppercase tracking-[0.12em]">Demonstration disclaimer</p>
-                <p className="mt-2 text-xs leading-relaxed">{DEMO_DISCLAIMER}</p>
-              </div>
+        {/* Disclaimer */}
+        <div className="py-8 border-b border-white/10">
+          <div className="flex gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[0.04] p-5">
+            <Info className="w-5 h-5 shrink-0 text-amber-300 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="text-[11px] font-bold text-amber-100 uppercase tracking-[0.16em]">Demonstration disclaimer</p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">{DEMO_DISCLAIMER}</p>
             </div>
           </div>
         </div>
@@ -185,7 +204,7 @@ export default function Footer() {
           <ul className="flex flex-wrap justify-center xl:justify-end gap-x-6 gap-y-2">
             {footerNav.legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-slate-300 transition-colors">
+                <Link href={l.href} className="hover:text-white transition-colors">
                   {l.name}
                 </Link>
               </li>

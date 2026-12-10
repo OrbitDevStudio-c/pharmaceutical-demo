@@ -76,12 +76,12 @@ export default function EnquiryForm({
   const [reference, setReference] = useState<string | null>(null);
 
   const dark = tone === "dark";
-  const labelCls = `block text-xs font-semibold mb-1.5 ${dark ? "text-slate-300" : "text-slate-700"}`;
+  const labelCls = `block text-[11px] font-bold uppercase tracking-[0.12em] mb-2 ${dark ? "text-slate-300" : "text-slate-500"}`;
   const inputCls = (hasError: boolean) =>
-    `w-full rounded-xl border px-4 py-3 text-sm transition-colors focus:outline-none focus:ring-2 ${
+    `w-full rounded-2xl border px-4 py-3.5 text-sm transition-all duration-300 focus:outline-none focus:ring-4 ${
       dark
-        ? "bg-slate-950/70 text-white placeholder:text-slate-500 border-slate-700 focus:border-teal-accent focus:ring-teal-accent/25"
-        : "bg-white text-slate-900 placeholder:text-slate-400 border-slate-200 focus:border-primary focus:ring-primary/15"
+        ? "bg-white/[0.05] text-white placeholder:text-slate-500 border-white/10 hover:border-white/20 focus:border-teal-300/70 focus:ring-teal-300/15 focus:bg-white/[0.08]"
+        : "bg-slate-50/70 text-navy placeholder:text-slate-400 border-slate-200 hover:border-slate-300 focus:bg-white focus:border-primary focus:ring-primary/10"
     } ${hasError ? (dark ? "border-rose-400" : "border-rose-500") : ""}`;
   const errorCls = `mt-1.5 text-xs font-medium ${dark ? "text-rose-300" : "text-rose-600"}`;
 
@@ -166,7 +166,7 @@ export default function EnquiryForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       <div>
-        <h3 className={`text-xl font-extrabold ${dark ? "text-white" : "text-slate-950"}`}>{title}</h3>
+        <h3 className={`text-2xl font-extrabold tracking-[-0.02em] ${dark ? "text-white" : "text-navy"}`}>{title}</h3>
         <p className={`mt-1 text-sm ${dark ? "text-slate-400" : "text-slate-600"}`}>{subtitle}</p>
       </div>
 
@@ -241,11 +241,13 @@ export default function EnquiryForm({
 
       <button
         type="submit"
-        className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors cursor-pointer ${
-          dark ? "bg-teal-accent hover:bg-teal-dark" : "bg-primary hover:bg-primary-dark"
+        className={`group/btn inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold transition-all duration-300 cursor-pointer active:scale-[0.98] ${
+          dark
+            ? "bg-white text-navy hover:bg-primary-light"
+            : "bg-brand-gradient text-white shadow-[0_14px_34px_-14px_rgba(10,102,194,0.75)] hover:shadow-[0_18px_40px_-14px_rgba(10,102,194,0.9)] hover:-translate-y-0.5"
         }`}
       >
-        Submit enquiry <Send className="w-4 h-4" />
+        Submit enquiry <Send className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
       </button>
     </form>
   );

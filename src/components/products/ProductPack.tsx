@@ -21,13 +21,15 @@ export function productColors(product: Product) {
 interface ProductPackProps {
   product: Product;
   className?: string;
+  /** Omit the built-in tinted background so the parent can provide its own stage. */
+  transparent?: boolean;
 }
 
 /**
  * Illustrative packaging mockup drawn in SVG. Intentionally generic: it shows a
  * pack style and brand, not real artwork.
  */
-export default function ProductPack({ product, className = "" }: ProductPackProps) {
+export default function ProductPack({ product, className = "", transparent = false }: ProductPackProps) {
   const c = productColors(product);
   const id = `pk-${product.slug}`;
   const strength = product.strengths[0];
@@ -65,7 +67,7 @@ export default function ProductPack({ product, className = "" }: ProductPackProp
         </linearGradient>
       </defs>
 
-      <rect width="240" height="180" fill={`url(#${id}-bg)`} />
+      {!transparent && <rect width="240" height="180" fill={`url(#${id}-bg)`} />}
       <ellipse cx="120" cy="160" rx="80" ry="7" fill="#0F172A" opacity="0.08" />
 
       {product.packStyle === "carton" && (

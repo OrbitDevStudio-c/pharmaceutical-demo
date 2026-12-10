@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Beaker, FlaskConical, Gauge, Layers, ThermometerSun } from "lucide-react";
 import { capabilities } from "@/data/research";
@@ -12,6 +13,14 @@ const icons = {
   process: Gauge,
   stability: ThermometerSun,
 } as const;
+
+const images: Record<keyof typeof icons, { src: string; alt: string }> = {
+  formulation: { src: "/images/photos/tablets-blue.webp", alt: "White tablets on a blue surface" },
+  analytical: { src: "/images/photos/research-analytical.webp", alt: "Researcher preparing samples in an analytical laboratory" },
+  delivery: { src: "/images/photos/capsules.webp", alt: "Two-tone capsules" },
+  process: { src: "/images/photos/bottling-line.webp", alt: "Automated bottle line in a production area" },
+  stability: { src: "/images/photos/microscope-qc.webp", alt: "Microscope examination of a sample" },
+};
 
 export default function CapabilityTabs() {
   const [activeId, setActiveId] = useState(capabilities[0].id);
@@ -48,7 +57,7 @@ export default function CapabilityTabs() {
                   : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${selected ? "bg-primary text-white" : "bg-white/10"}`}>
+              <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${selected ? "bg-brand-gradient text-white" : "bg-white/10"}`}>
                 <Icon className="w-4.5 h-4.5" />
               </span>
               <span className="text-sm font-semibold whitespace-nowrap">{c.title}</span>
@@ -67,10 +76,23 @@ export default function CapabilityTabs() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="h-full rounded-3xl bg-white/[0.04] border border-white/10 p-7 sm:p-9"
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full rounded-[28px] bg-white/[0.04] border border-white/10 overflow-hidden"
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-300">{active.lead}</p>
+            <div className="relative aspect-[21/8] overflow-hidden">
+              <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>
+                <Image
+                  src={images[active.id as keyof typeof images].src}
+                  alt={images[active.id as keyof typeof images].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
+            </div>
+            <div className="p-7 sm:p-9 -mt-10 relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-300">{active.lead}</p>
             <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{active.title}</h3>
             <p className="mt-4 text-slate-300 leading-relaxed">{active.description}</p>
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -94,6 +116,7 @@ export default function CapabilityTabs() {
                   ))}
                 </ul>
               </div>
+            </div>
             </div>
           </motion.div>
         </AnimatePresence>

@@ -1,17 +1,22 @@
 import React from "react";
-import Image from "next/image";
 import Container from "./Container";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
+import Eyebrow from "./Eyebrow";
+import MoleculeArt from "./MoleculeArt";
+import HeroImage from "./HeroImage";
+import { Stagger, StaggerItem } from "./Stagger";
 
 interface PageHeroProps {
   eyebrow: string;
   title: React.ReactNode;
   description: React.ReactNode;
   breadcrumbs: Crumb[];
-  /** "image": full-bleed photograph; "dark": deep navy; "light": soft slate. */
+  /** "image": full-bleed photograph; "dark": deep navy; "light": white to pale blue. */
   variant?: "image" | "dark" | "light";
   image?: string;
   imageAlt?: string;
+  /** Optional right-hand column (an image composition, key facts, etc.). */
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -23,59 +28,53 @@ export default function PageHero({
   variant = "light",
   image,
   imageAlt = "",
+  aside,
   children,
 }: PageHeroProps) {
   const isDark = variant !== "light";
+  const tone = isDark ? "dark" : "light";
 
   return (
-    <section
-      className={`relative overflow-hidden pt-36 pb-20 sm:pt-40 sm:pb-24 ${
-        variant === "light" ? "bg-slate-50" : "bg-slate-950"
-      }`}
-    >
+    <section className={`relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28 ${variant === "light" ? "bg-sky-wash" : "bg-navy-glow"}`}>
       {variant === "image" && image && (
         <>
-          <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
+          <HeroImage src={image} alt={imageAlt} />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/75 to-navy/5" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-navy/30" />
         </>
       )}
-      {variant === "dark" && (
+      {variant !== "image" && (
         <>
-          <div className="absolute inset-0 bg-dot-grid-dark opacity-40" />
-          <div className="absolute -top-40 right-[-10%] w-[520px] h-[520px] rounded-full bg-primary/25 blur-[140px]" />
-          <div className="absolute bottom-[-30%] left-[-10%] w-[420px] h-[420px] rounded-full bg-teal-accent/15 blur-[140px]" />
-        </>
-      )}
-      {variant === "light" && (
-        <>
-          <div className="absolute inset-0 bg-dot-grid opacity-50" />
-          <div className="absolute -top-32 right-[-5%] w-[460px] h-[460px] rounded-full bg-primary/10 blur-[120px]" />
+          <div className={`absolute inset-0 fade-radial ${isDark ? "bg-grid-fine-dark" : "bg-grid-fine"}`} />
+          {!aside && <MoleculeArt tone={tone} className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-[42%] w-[400px] xl:w-[460px]" />}
         </>
       )}
 
       <Container className="relative z-10">
-        <Breadcrumbs items={breadcrumbs} tone={isDark ? "dark" : "light"} />
-        <div className="mt-8 max-w-3xl">
-          <span
-            className={`inline-block text-[11px] font-bold uppercase tracking-[0.14em] mb-5 px-3.5 py-1.5 rounded-full ${
-              isDark ? "text-teal-300 bg-white/5 border border-white/10" : "text-primary bg-primary-light"
-            }`}
-          >
-            {eyebrow}
-          </span>
-          <h1
-            className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] ${
-              isDark ? "text-white" : "text-slate-950"
-            }`}
-          >
-            {title}
-          </h1>
-          <p className={`mt-6 text-base sm:text-lg leading-relaxed max-w-2xl ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-            {description}
-          </p>
+        <Breadcrumbs items={breadcrumbs} tone={tone} />
+        <div className={aside ? "mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" : "mt-10"}>
+          <Stagger onMount className={aside ? "lg:col-span-7" : "max-w-3xl"}>
+            <StaggerItem>
+              <Eyebrow tone={tone} className="mb-6">
+                {eyebrow}
+              </Eyebrow>
+            </StaggerItem>
+            <StaggerItem>
+              <h1
+                className={`text-[2.6rem] sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.035em] leading-[1.02] ${
+                  isDark ? "text-white" : "text-navy"
+                }`}
+              >
+                {title}
+              </h1>
+            </StaggerItem>
+            <StaggerItem>
+              <p className={`mt-7 text-lg sm:text-xl leading-[1.65] max-w-2xl ${isDark ? "text-slate-300" : "text-slate-600"}`}>{description}</p>
+            </StaggerItem>
+            {children && <StaggerItem className="mt-10">{children}</StaggerItem>}
+          </Stagger>
+          {aside && <div className="lg:col-span-5">{aside}</div>}
         </div>
-        {children && <div className="mt-10">{children}</div>}
       </Container>
     </section>
   );

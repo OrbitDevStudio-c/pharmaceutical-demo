@@ -8,8 +8,8 @@ export interface Crumb {
 }
 
 export default function Breadcrumbs({ items, tone = "light" }: { items: Crumb[]; tone?: "light" | "dark" }) {
-  const muted = tone === "dark" ? "text-slate-300 hover:text-white" : "text-slate-500 hover:text-slate-900";
-  const current = tone === "dark" ? "text-white" : "text-slate-900";
+  const muted = tone === "dark" ? "text-slate-300 hover:text-white" : "text-slate-500 hover:text-navy";
+  const current = tone === "dark" ? "text-white" : "text-navy font-semibold";
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium">

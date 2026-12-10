@@ -13,7 +13,8 @@ interface OfficeLocation {
   coords: { left: string; top: string };
 }
 
-export default function WorldMap() {
+/** `embedded` drops the section wrapper and heading so the map can sit inside another page section (e.g. /about). */
+export default function WorldMap({ embedded = false }: { embedded?: boolean }) {
   const [activeView, setActiveView] = useState<"presence" | "supply">("presence");
   const [hoveredPin, setHoveredPin] = useState<OfficeLocation | null>(null);
   const [svgText, setSvgText] = useState<string>("");
@@ -120,12 +121,18 @@ export default function WorldMap() {
     }
   };
 
+  const Wrapper = embedded ? "div" : "section";
+
   return (
-    <section id="global-map" className="py-32 bg-slate-50 relative overflow-hidden border-b border-slate-100">
-      <div className="absolute inset-0 bg-dot-grid opacity-30 select-none pointer-events-none" />
-      
-      <Container>
+    <Wrapper
+      id={embedded ? undefined : "global-map"}
+      className={embedded ? "relative" : "py-32 bg-slate-50 relative overflow-hidden border-b border-slate-100"}
+    >
+      {!embedded && <div className="absolute inset-0 bg-dot-grid opacity-30 select-none pointer-events-none" />}
+
+      <Container clean={embedded}>
         {/* Header */}
+        {!embedded && (
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto mb-16">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary mb-3 bg-primary-light px-3.5 py-1.5 rounded-full">
             Global Networks
@@ -137,6 +144,7 @@ export default function WorldMap() {
             Monitor our operational facilities, regulatory liaison stations, and active biological logistics pathways globally.
           </p>
         </div>
+        )}
 
         {/* Toggle Switch */}
         <div className="flex justify-center mb-16">
@@ -453,6 +461,6 @@ export default function WorldMap() {
 
         </div>
       </Container>
-    </section>
+    </Wrapper>
   );
 }

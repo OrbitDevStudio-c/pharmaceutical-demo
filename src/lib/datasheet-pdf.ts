@@ -13,6 +13,9 @@ import {
 export const DATASHEET_VERSION = "1.0";
 export const DATASHEET_ISSUED = "01 December 2026";
 
+/** Document number printed on a product's datasheet, e.g. NCP-DS-TB-101. */
+export const datasheetNumber = (product: Product) => `NCP-DS-${product.code.replace(/^NC[PI]-/, "")}`;
+
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
 const MARGIN = 48;
@@ -242,7 +245,7 @@ class Layout {
 
 /** Builds the datasheet PDF for a product and returns the raw bytes. */
 export function buildDatasheet(product: Product): Uint8Array {
-  const docNumber = `NCP-DS-${product.code.replace(/^NC[PI]-/, "")}`;
+  const docNumber = datasheetNumber(product);
   const category = getCategory(product.category)?.name ?? "";
   const area = getTherapeuticArea(product.therapeuticArea)?.name ?? "";
   const L = new Layout(product, docNumber);

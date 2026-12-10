@@ -67,8 +67,8 @@ export const insights: Insight[] = [
     category: "Research",
     date: "2026-10-22",
     readTime: "5 min read",
-    image: "/images/photos/lab-formulation.webp",
-    imageAlt: "Scientist examining a sample vial in a research laboratory",
+    image: "/images/photos/research-pipette.webp",
+    imageAlt: "Scientist pipetting samples into tubes in a research laboratory",
     author: "daniel-hughes",
     sections: [
       {
@@ -110,8 +110,8 @@ export const insights: Insight[] = [
     category: "Manufacturing",
     date: "2026-09-30",
     readTime: "7 min read",
-    image: "/images/photos/lab-cleanroom.webp",
-    imageAlt: "Clean manufacturing and laboratory area with process equipment",
+    image: "/images/photos/blister-packs.webp",
+    imageAlt: "Tablets sealed in aluminium blister packs",
     author: "aarav-patel",
     sections: [
       {
@@ -153,8 +153,8 @@ export const insights: Insight[] = [
     category: "Supply Chain",
     date: "2026-08-26",
     readTime: "4 min read",
-    image: "/images/photos/logistics-warehouse.webp",
-    imageAlt: "Pharmaceutical warehouse with racked storage and logistics systems",
+    image: "/images/photos/warehouse-racking.webp",
+    imageAlt: "Warehouse aisle with racked storage of boxed goods on pallets",
     author: "olivia-mitchell",
     sections: [
       {

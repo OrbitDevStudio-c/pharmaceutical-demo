@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "./ProductCard";
 import {
@@ -38,13 +39,13 @@ interface FilterGroupProps<T extends string> {
 function FilterGroup<T extends string>({ legend, options, selected, onToggle }: FilterGroupProps<T>) {
   return (
     <fieldset className="py-5 border-b border-slate-200/70 last:border-b-0">
-      <legend className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 mb-3">{legend}</legend>
+      <legend className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 mb-3">{legend}</legend>
       <div className="flex flex-col gap-1.5">
         {options.map((o) => (
           <label
             key={o.value}
             className={`flex items-center justify-between gap-3 text-sm rounded-lg px-2 py-1.5 cursor-pointer transition-colors ${
-              selected.has(o.value) ? "bg-primary-light text-primary font-semibold" : "text-slate-700 hover:bg-slate-100"
+              selected.has(o.value) ? "bg-primary-light text-primary font-semibold" : "text-ink hover:bg-slate-50"
             } ${o.count === 0 && !selected.has(o.value) ? "opacity-50" : ""}`}
           >
             <span className="flex items-center gap-2.5">
@@ -165,35 +166,61 @@ export default function ProductCatalogue({ initialCategory }: { initialCategory?
 
   return (
     <div>
+      {/* Category rail */}
+      <div className="-mx-4 px-4 overflow-x-auto pb-2 [scrollbar-width:none]">
+        <div className="flex gap-2 w-max" role="group" aria-label="Quick category selection">
+          {[{ slug: null as CategorySlug | null, name: "All products" }, ...productCategories].map((c) => {
+            const on = c.slug === null ? categories.size === 0 : categories.size === 1 && categories.has(c.slug);
+            const count = c.slug === null ? products.length : products.filter((p) => p.category === c.slug).length;
+            return (
+              <button
+                key={c.slug ?? "all"}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setCategories(new Set(c.slug ? [c.slug] : []))}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                  on
+                    ? "bg-navy text-white shadow-[0_10px_24px_-12px_rgba(7,27,54,0.7)]"
+                    : "bg-white text-ink border border-slate-200/80 hover:border-navy/30"
+                }`}
+              >
+                {c.name}
+                <span className={`text-[11px] tabular-nums ${on ? "text-teal-300" : "text-slate-400"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Search + sort bar */}
-      <div className="flex flex-col md:flex-row gap-3 md:items-center">
+      <div className="mt-5 flex flex-col md:flex-row gap-3 md:items-center rounded-[24px] bg-white border border-slate-200/70 p-2 shadow-[0_20px_50px_-36px_rgba(7,27,54,0.4)]">
         <label className="relative flex-1">
           <span className="sr-only">Search products</span>
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by brand, active ingredient, code or class…"
-            className="w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-[18px] bg-slate-50 pl-12 pr-4 py-3.5 text-[15px] text-navy placeholder:text-slate-400 border border-transparent focus:outline-none focus:bg-white focus:border-primary/40 focus:ring-4 focus:ring-primary/10 transition"
           />
         </label>
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setFiltersOpen((o) => !o)}
             aria-expanded={filtersOpen}
             aria-controls="mobile-filters"
-            className="lg:hidden inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm"
+            className="lg:hidden inline-flex items-center gap-2 rounded-[18px] bg-slate-50 px-4 py-3 text-sm font-semibold text-ink"
           >
             <SlidersHorizontal className="w-4 h-4" /> Filters{activeCount > 0 && ` (${activeCount})`}
           </button>
-          <label className="flex items-center gap-2 rounded-full border border-slate-200 bg-white pl-4 pr-2 py-1.5 text-sm shadow-sm flex-1 md:flex-none">
+          <label className="flex items-center gap-2 rounded-[18px] bg-slate-50 pl-4 pr-2 py-1.5 text-sm flex-1 md:flex-none">
             <span className="text-slate-500 whitespace-nowrap">Sort by</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="bg-transparent py-1.5 pr-1 font-semibold text-slate-900 focus:outline-none cursor-pointer w-full"
+              className="bg-transparent py-2 pr-1 font-semibold text-navy focus:outline-none cursor-pointer w-full"
             >
               {(Object.keys(sortLabels) as SortKey[]).map((k) => (
                 <option key={k} value={k}>
@@ -209,11 +236,11 @@ export default function ProductCatalogue({ initialCategory }: { initialCategory?
         {/* Filters */}
         <aside
           id="mobile-filters"
-          className={`${filtersOpen ? "block" : "hidden"} lg:block rounded-3xl border border-slate-200/70 bg-white px-5 shadow-sm lg:sticky lg:top-28`}
+          className={`${filtersOpen ? "block" : "hidden"} lg:block rounded-[24px] border border-slate-200/70 bg-white px-5 lg:sticky lg:top-28`}
           aria-label="Product filters"
         >
           <div className="flex items-center justify-between pt-5">
-            <p className="text-sm font-extrabold text-slate-900">Filter products</p>
+            <p className="text-sm font-extrabold text-navy">Refine results</p>
             {activeCount > 0 && (
               <button type="button" onClick={clearAll} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
                 Clear all
@@ -227,14 +254,14 @@ export default function ProductCatalogue({ initialCategory }: { initialCategory?
         <div>
           <div className="flex flex-wrap items-center gap-2 min-h-8">
             <p className="text-sm text-slate-600 mr-2" aria-live="polite">
-              Showing <strong className="text-slate-950">{results.length}</strong> of {products.length} products
+              Showing <strong className="text-navy">{results.length}</strong> of {products.length} products
             </p>
             {activeChips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 onClick={chip.remove}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-900 text-white hover:bg-slate-700 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-primary-light text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer"
               >
                 {chip.label}
                 <X className="w-3 h-3" aria-hidden="true" />
@@ -244,14 +271,25 @@ export default function ProductCatalogue({ initialCategory }: { initialCategory?
           </div>
 
           {results.length > 0 ? (
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-              {results.map((p) => (
-                <ProductCard key={p.slug} product={p} />
-              ))}
-            </div>
+            <motion.div layout className="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {results.map((p) => (
+                  <motion.div
+                    key={p.slug}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <ProductCard product={p} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           ) : (
-            <div className="mt-6 rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
-              <p className="text-lg font-bold text-slate-900">No products match these filters</p>
+            <div className="mt-6 rounded-[28px] border border-dashed border-slate-300 bg-white p-12 text-center">
+              <p className="text-lg font-bold text-navy">No products match these filters</p>
               <p className="mt-2 text-sm text-slate-600">Try a different search term or remove some filters.</p>
               <button
                 type="button"

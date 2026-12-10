@@ -42,7 +42,7 @@ Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open 
 | Route | Content |
 |-------|---------|
 | `/` | Home: hero, quality frameworks, about preview, product categories, why NovaCure, the original global network map (offices / supply network toggle), R&D process, stats, partner testimonials, insights, and an enquiry section. |
-| `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 text-only profile cards that open a detail dialog), milestones 2008–2026, 4 facilities in India, and the interactive global presence map. |
+| `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 text-only profile cards that open a detail dialog), milestones 2008–2026, 4 facilities in India, and the global network map (the same map component as the homepage). |
 | `/products` | Catalogue of 23 products in 7 categories. Search, filters for category, dosage form and therapeutic area (with counts), sorting, removable filter chips, and `?category=` deep links. |
 | `/products/[slug]` | Product overview, identification table, packaging and storage, documentation (downloadable PDF datasheet), related products, and an enquiry form pre-filled with the product. |
 | `/datasheets/[slug].pdf` | A real, generated PDF datasheet for every product, marked as a demonstration document. |
@@ -81,12 +81,13 @@ src/
     ├── sections/             # Homepage sections
     ├── products/             # ProductCatalogue, ProductCard, ProductPack (SVG packs), CatalogueWithParams
     ├── forms/                # EnquiryForm, ContactFormWithParams
-    ├── maps/                 # PresenceMap (interactive world map on /about)
+    ├── about/                # Timeline (scroll-driven milestone line)
     ├── people/               # PeopleGrid with profile dialogs
-    ├── research/             # CapabilityTabs
+    ├── research/             # CapabilityTabs, PipelineChart
     ├── providers/            # MotionProvider (reduced-motion support)
     └── ui/                   # Button, ButtonLink, Container, PageHero, SectionHeading, Breadcrumbs,
-                              # Reveal, Portrait, DemoNotice
+                              # Reveal, RevealImage, Stagger, CountUp, AnimatedHeadline, DrawLine,
+                              # Gradient, Eyebrow, ArrowLink, MoleculeArt, HeroImage, Portrait, DemoNotice
 public/images/
 ├── photos/                   # Optimised WebP photography (illustrative)
 ├── brand/                    # NovaCure mark, OrbitDevStudio mark
@@ -110,23 +111,29 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 | `teal-accent` | `#0D9488` | Secondary accent: highlights, checkmarks, gradient end |
 | `teal-dark` | `#0F766E` | Teal text on light backgrounds |
 | `teal-light` | `#F0FDFA` | Background of teal labels |
+| `blue-2` | `#1677D8` | Middle stop of the brand gradient |
+| `navy` | `#071B36` | Headings, dark sections, footer |
+| `navy-deep` | `#04101F` | Footer base |
+| `ink` | `#142B45` | Body text |
 
-- **Neutrals:** Tailwind `slate`. Dark sections and heroes use `slate-950`.
+- **Brand gradient:** `#0A66C2 → #1677D8 → #0D9488`, used selectively on key heading phrases (`<Gradient>`), primary CTAs (`variant="gradient"`) and accents. `text-gradient-light` is the lighter version for dark backgrounds.
+- **Neutrals:** Tailwind `slate`. Dark sections use the `bg-navy-glow` background (navy with soft blue and teal glows).
 - **Therapeutic-area accents:** each area has one colour, used on product packs, cards and tags (`areaColors` in `ProductPack.tsx`).
 - **Notices:** amber for demonstration and safety notices.
 
 ### Typography, shape and motion
 
-- **Type:** Inter. Headings use `font-extrabold tracking-tight`; eyebrow labels are small uppercase tracked text.
-- **Shape:** `rounded-full` buttons and pills, `rounded-3xl` cards, `max-w-7xl` container.
-- **Motion:** gentle fade-in on scroll (`Reveal`), card hover lifts, map route animation. Everything respects the reduced-motion setting.
-- **Utilities in `globals.css`:** `.bg-dot-grid(-dark)`, `.glass`, `.glass-panel(-dark)`, `.border-glow`, `.glow-blob`, and `scroll-padding-top` for the fixed header.
+- **Type:** Inter. Large editorial headings (`tracking-[-0.03em]`, balanced wrapping), numbered eyebrows (`<Eyebrow index="01">`) and pretty-wrapped body text.
+- **Shape:** `rounded-full` buttons and pills, 28–40px radius cards, `max-w-7xl` container.
+- **Motion (Framer Motion):** line-by-line hero headline (`AnimatedHeadline`), staggered hero content (`Stagger`), scroll reveals (`Reveal`: up, fade, left, right, scale, clip), image clip-path reveals with optional parallax (`RevealImage`), count-up statistics (`CountUp`), drawn connector lines (`DrawLine`), the scroll-progress milestone timeline, the research stepper and the animated product grid. Everything respects the reduced-motion setting, and count-ups render their final values on the server.
+- **Utilities in `globals.css`:** `text-gradient`, `text-gradient-light`, `bg-brand-gradient`, `bg-navy-glow`, `bg-sky-wash`, `bg-grid-fine(-dark)`, `fade-radial`, `fade-bottom` (Tailwind `@utility`, so they work with variants), the `.gradient-ring` hover hairline, plus the earlier `.glass`, `.glass-panel(-dark)`, `.bg-dot-grid(-dark)` helpers and `scroll-padding-top` for the fixed header.
 
 ### Reusable components
 
-- **`ButtonLink` / `Button`:** both use `buttonClasses()` from `button-styles.ts`. Variants: `primary`, `secondary`, `outline`, `glass`, `light`, `ghost-light`.
-- **`PageHero`:** `image`, `dark` or `light` hero with breadcrumbs.
-- **`SectionHeading`:** eyebrow, title and description, with alignment and tone options.
+- **`ButtonLink` / `Button`:** both use `buttonClasses()` from `button-styles.ts`. Variants: `primary`, `gradient`, `secondary`, `outline`, `glass`, `light`, `ghost-light`.
+- **`PageHero`:** `image`, `dark` or `light` hero with breadcrumbs and an optional `aside` column.
+- **`SectionHeading`:** eyebrow (with optional index), title and description, with alignment, tone and size options.
+- **`Header`:** floating pill header that tightens on scroll, mega dropdowns with a feature panel, and a full-screen navy mobile menu.
 - **`EnquiryForm`:** validated form with product and topic pre-fill and a demonstration confirmation state.
 - **`PeopleGrid`:** text-only leadership and research cards (no photos) with a profile dialog.
 - **`Portrait`:** monogram avatar, used for article authors.
@@ -147,11 +154,30 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 
 - **Forms are not connected to a backend.** Enquiry and newsletter forms validate input and show a demonstration confirmation only.
 - **No team photos:** leadership and research cards are intentionally text-only.
-- **Photography is illustrative:** a small set of generated lab images is reused across pages.
+- **Photography is illustrative:** most photos are from Unsplash (see credits below). Three lab and production images (`lab-scientists`, `research-analytical`, `filling-line`) are generated images and should be replaced with commissioned photography before real use.
 - **Social links are placeholders** and are not rendered as links.
 - **Contact details are fictional:** emails use the reserved `.example` domain and phone numbers use ranges reserved for fiction.
-- **Homepage map:** the original homepage map component is kept as designed, including its own hard-coded pin positions and locations, which differ from the `/about` map data.
+- **Global map:** the original map component (`sections/WorldMap.tsx`) is used on the homepage and on `/about`, with its own hard-coded pin positions and locations.
 - **Logo artwork:** only the "NC+" symbol is used, because the source logo image reads "NovaCare".
+
+---
+
+## Photo credits
+
+Photos in `public/images/photos` are used under the [Unsplash License](https://unsplash.com/license). The list is also in `src/data/media.ts`.
+
+| File | Subject | Photographer |
+|------|---------|--------------|
+| `blister-packs.webp` | Tablet blister packs | [Christine Sandu](https://unsplash.com/photos/jwWtZrm67VI) |
+| `capsules.webp` | Capsules | [Thought Catalog](https://unsplash.com/photos/Q4eWnth5S74) |
+| `softgels.webp` | Softgel capsules | [Karyna Panchenko](https://unsplash.com/photos/lrsUEoEaxWs) |
+| `hq-facade.webp` | Glass office facade | [Fabian Kleiser](https://unsplash.com/photos/V5vF94h52r0) |
+| `research-pipette.webp` | Scientist pipetting samples | [Julia Koblitz](https://unsplash.com/photos/RlOAwXt2fEA) |
+| `bottling-line.webp` | Automated bottle line | [Waldemar Brandt](https://unsplash.com/photos/Xlc8HG_FB2k) |
+| `microscope-qc.webp` | Microscope examination | [Bermix Studio](https://unsplash.com/photos/JlVqUaGW2A0) |
+| `glass-tower.webp` | Glass office tower | [Behnam Norouzi](https://unsplash.com/photos/r-ADfzns0TA) |
+| `tablets-blue.webp` | White tablets on blue | [Hal Gatewood](https://unsplash.com/photos/_jbClosDsD4) |
+| `warehouse-racking.webp` | Warehouse racking | [CHUTTERSNAP](https://unsplash.com/photos/BNBA1h-NgdY) |
 
 ---
 
@@ -172,3 +198,17 @@ Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitD
 - Fixed milestone timeline dots overlapping the year labels on the right-hand column.
 - Global Presence in the navbar is now highlighted (instead of Company) when viewing that section.
 - OrbitDevStudio credit now links to https://orbit-dev-studio.vercel.app/.
+- The `/about` "India at the centre, partners worldwide" section now uses the same map as the homepage; the separate PresenceMap component was removed.
+
+### 2.2: Premium UI/UX overhaul
+
+- **Design system:** navy/ink palette, a selective blue-to-teal gradient for key phrases, editorial headings with numbered eyebrows, and new section backgrounds (sky wash, navy glow, fine grid).
+- **Header and footer:** floating pill header with mega menus and a full-screen mobile menu; the footer now has a statement band, a newsletter card and a large wordmark. The OrbitDevStudio credit is unchanged.
+- **Homepage:** animated hero with layered photography and a count-up stat row, a bento product grid, a sticky "Why NovaCure" section, a research stepper, a full-bleed statistics band, tabbed testimonials and a featured news layout.
+- **About:** editorial overview, a scroll-progress milestone timeline, alternating facility showcases with parallax, and refined text-only team cards.
+- **Products:** category pill rail, toolbar search and sort, an animated results grid, redesigned product cards and a document-style datasheet panel on product pages. Filters, search, sorting and PDFs work as before.
+- **Research:** image-led capability tabs, a drawn lifecycle line and an animated, expandable pipeline chart.
+- **Manufacturing:** image-led capability bento, infrastructure showcase, a two-row drawn process line, a navy quality section, a styled testing table and the three-column standards section (no certifications are claimed).
+- **Insights:** cover-style featured article and an editorial index; articles have an overlapping hero image, an "In this article" index and a drop cap.
+- **Contact, legal and 404:** hero with an office image and HQ card, framed enquiry form, office cards, a numbered legal reader and a new 404 page.
+- **Imagery:** ten Unsplash photos replace repeated or unsuitable images; three generated images with garbled text were removed.

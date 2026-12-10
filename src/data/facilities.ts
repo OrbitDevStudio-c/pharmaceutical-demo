@@ -22,8 +22,8 @@ export const facilities: Facility[] = [
     type: "Corporate & Technical Services",
     established: 2008,
     area: "6,200 m²",
-    image: "/images/photos/lab-scientists.webp",
-    imageAlt: "Scientists reviewing data in a laboratory at NovaCure's technical services centre",
+    image: "/images/photos/hq-facade.webp",
+    imageAlt: "Glass facade of a modern corporate office building",
     focus: "Corporate leadership, regulatory documentation and technical services",
     description:
       "The headquarters houses corporate leadership, regulatory documentation, business development and the pharmacovigilance desk, together with a technical services laboratory that supports investigations and partner queries.",
@@ -60,8 +60,8 @@ export const facilities: Facility[] = [
     type: "Research & Development",
     established: 2022,
     area: "9,800 m²",
-    image: "/images/photos/research-analytical.webp",
-    imageAlt: "Researcher preparing samples in an analytical development laboratory",
+    image: "/images/photos/lab-scientists.webp",
+    imageAlt: "Scientists working with a microscope in a research and development laboratory",
     focus: "Preformulation, formulation, analytical and process development",
     description:
       "NovaCure's principal research site brings preformulation, formulation development, analytical development and process development together, with a kilo-scale pilot plant added in 2024 to bridge laboratory and commercial scale.",
@@ -79,8 +79,8 @@ export const facilities: Facility[] = [
     type: "Analytical, QC & Stability",
     established: 2017,
     area: "4,600 m²",
-    image: "/images/photos/lab-formulation.webp",
-    imageAlt: "Analyst handling a sample vial in a quality control laboratory",
+    image: "/images/photos/microscope-qc.webp",
+    imageAlt: "Analyst examining a sample slide under a microscope in a quality control laboratory",
     focus: "Quality control testing, microbiology and stability studies",
     description:
       "A dedicated laboratory for release testing, microbiological testing and stability studies, with walk-in and reach-in stability chambers covering long-term, intermediate and accelerated storage conditions.",

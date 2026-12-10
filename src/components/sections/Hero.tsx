@@ -3,147 +3,170 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Dna, FlaskConical, Microscope } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Container from "../ui/Container";
 import ButtonLink from "../ui/ButtonLink";
+import Eyebrow from "../ui/Eyebrow";
+import AnimatedHeadline from "../ui/AnimatedHeadline";
+import CountUp from "../ui/CountUp";
 import { companyStats } from "@/data/company";
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: EASE },
+});
+
+const stats = [
+  { value: companyStats.yearsOfOperation, suffix: "", label: "Years of formulation science" },
+  { value: companyStats.formulationsDeveloped, suffix: "+", label: "Formulations developed" },
+  { value: companyStats.partnerMarkets, suffix: "+", label: "Partner markets" },
+];
+
+/** Illustrative dissolution curve drawn in the floating data card. */
+const CURVE = "M0 58 C 14 56, 22 30, 38 20 S 70 8, 100 6";
+
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { type: "spring" as const, stiffness: 90, damping: 20 },
-    },
-  };
-
-  const stats = [
-    { label: "Years of Formulation Science", value: `${companyStats.yearsOfOperation}` },
-    { label: "Formulations Developed", value: `${companyStats.formulationsDeveloped}+` },
-    { label: "Partner Markets", value: `${companyStats.partnerMarkets}+` },
-  ];
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-16 bg-slate-50/50">
-      {/* Background Image & Overlay Gradients */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        <Image
-          src="/images/photos/lab-cleanroom.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-85 blur-[1px]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/10 z-10" />
-        <div className="absolute inset-0 bg-dot-grid opacity-50 z-10" />
-      </div>
+    <section id="home" className="relative overflow-hidden bg-sky-wash pt-36 pb-20 sm:pt-44 lg:pb-28 min-h-[100svh] flex items-center">
+      <div className="absolute inset-0 bg-grid-fine fade-radial opacity-80" aria-hidden="true" />
+      <div className="absolute -top-40 -right-40 w-[720px] h-[720px] rounded-full bg-[radial-gradient(circle,rgba(22,119,216,0.16),transparent_65%)]" aria-hidden="true" />
+      <div className="absolute -bottom-48 -left-32 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12),transparent_65%)]" aria-hidden="true" />
 
-      {/* Ambient glow */}
-      <div className="absolute top-[20%] right-[10%] w-[350px] h-[350px] bg-primary/10 rounded-full blur-[100px] z-20 pointer-events-none animate-pulse-subtle" />
-      <div className="absolute bottom-[10%] left-[5%] w-[300px] h-[300px] bg-teal-accent/10 rounded-full blur-[100px] z-20 pointer-events-none animate-pulse-subtle" />
-
-      {/* Floating scientific elements (restrained) */}
-      <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden select-none" aria-hidden="true">
-        <motion.div
-          animate={{ y: [0, -18, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[22%] right-[9%] w-15 h-15 rounded-[20px] glass-panel hidden md:flex items-center justify-center shadow-xl border border-white/60"
-        >
-          <Dna className="w-7 h-7 text-primary" />
-        </motion.div>
-        <motion.div
-          animate={{ y: [0, 16, 0], rotate: [-4, 4, -4] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[18%] right-[16%] w-14 h-14 rounded-2xl glass-panel hidden lg:flex items-center justify-center shadow-lg border border-white/60"
-        >
-          <FlaskConical className="w-6 h-6 text-teal-accent" />
-        </motion.div>
-        <motion.div
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[46%] right-[4%] w-13 h-13 rounded-2xl glass-panel hidden xl:flex items-center justify-center shadow-md border border-white/60"
-        >
-          <Microscope className="w-6 h-6 text-primary" />
-        </motion.div>
-      </div>
-
-      {/* Hero Content */}
-      <Container className="relative z-30 pt-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-9 xl:col-span-8 flex flex-col items-start"
-          >
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/5 backdrop-blur-md border border-slate-900/10 mb-8"
-            >
-              <span className="w-2 h-2 rounded-full bg-teal-accent animate-pulse" />
-              <span className="text-[11px] font-bold text-slate-800 tracking-[0.14em] uppercase">
-                Headquartered in Ahmedabad, India
-              </span>
+      <Container className="relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-10 xl:gap-16 items-center">
+          {/* Copy */}
+          <div className="lg:col-span-7">
+            <motion.div {...fadeUp(0)}>
+              <Eyebrow className="mb-7">Ahmedabad, India · Since 2008</Eyebrow>
             </motion.div>
 
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight text-slate-950 leading-[1.05] mb-6"
-            >
-              Advancing Pharmaceutical Science.{" "}
-              <span className="bg-gradient-to-r from-primary via-primary to-teal-accent bg-clip-text text-transparent">
-                Delivering Healthcare Possibilities.
-              </span>
-            </motion.h1>
+            <AnimatedHeadline
+              className="text-[3rem] sm:text-7xl lg:text-[4.1rem] xl:text-[5.1rem] font-extrabold tracking-[-0.045em] leading-[0.98] text-navy"
+              lines={["Advancing", <span key="g1" className="text-gradient">Pharmaceutical</span>, <span key="g2" className="text-gradient">Science.</span>]}
+            />
 
-            <motion.p
-              variants={itemVariants}
-              className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed mb-10 max-w-2xl"
-            >
-              NovaCure Pharma develops and manufactures oral, liquid and topical formulations, combining
-              research-led product development, quality-driven manufacturing and international partnerships.
+            <motion.p {...fadeUp(0.45)} className="mt-8 text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+              Delivering healthcare possibilities.
+            </motion.p>
+            <motion.p {...fadeUp(0.55)} className="mt-4 text-[17px] sm:text-lg text-slate-600 leading-[1.7] max-w-xl">
+              NovaCure Pharma develops and manufactures oral, liquid and topical formulations, combining research-led product development,
+              quality-driven manufacturing and international partnerships.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 mb-14 w-full sm:w-auto">
-              <ButtonLink href="/products" variant="primary" size="lg" className="w-full sm:w-auto font-bold shadow-lg shadow-primary/20">
+            <motion.div {...fadeUp(0.65)} className="mt-10 flex flex-col sm:flex-row gap-3.5">
+              <ButtonLink href="/products" variant="gradient" size="lg" className="font-bold">
                 Explore Portfolio <ArrowRight className="w-4 h-4" />
               </ButtonLink>
-              <ButtonLink href="/contact" variant="glass" size="lg" className="w-full sm:w-auto font-bold">
+              <ButtonLink href="/contact" variant="outline" size="lg" className="font-bold">
                 Partner With Us
               </ButtonLink>
             </motion.div>
 
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-3 gap-4 sm:gap-10 pt-8 border-t border-slate-200/60 w-full max-w-xl"
-            >
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">{stat.value}</span>
-                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-1.5">{stat.label}</span>
+            <motion.dl {...fadeUp(0.8)} className="mt-14 grid grid-cols-3 max-w-xl divide-x divide-slate-200">
+              {stats.map((s, i) => (
+                <div key={s.label} className={`flex flex-col-reverse ${i === 0 ? "pr-4" : "px-4 sm:px-6"}`}>
+                  <dt className="mt-2 text-xs sm:text-[13px] font-medium text-slate-500 leading-snug">{s.label}</dt>
+                  <dd className="text-3xl sm:text-[2.5rem] font-extrabold tracking-[-0.03em] text-navy leading-none">
+                    <CountUp value={s.value} suffix={s.suffix} />
+                  </dd>
                 </div>
               ))}
-            </motion.div>
+            </motion.dl>
 
-            <motion.p variants={itemVariants} className="mt-8 text-[11px] text-slate-500">
+            <motion.p {...fadeUp(0.9)} className="mt-8 text-xs text-slate-500">
               Fictional demonstration company · Illustrative content only
             </motion.p>
-          </motion.div>
+          </div>
+
+          {/* Image composition */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative mx-auto max-w-[480px] lg:max-w-none">
+              <motion.div
+                initial={{ clipPath: "inset(100% 0 0 0)" }}
+                animate={{ clipPath: "inset(0% 0 0 0)" }}
+                transition={{ duration: 1.3, delay: 0.25, ease: EASE }}
+                className="relative aspect-[4/5] rounded-[36px] overflow-hidden shadow-[0_40px_90px_-30px_rgba(7,27,54,0.45)]"
+              >
+                <motion.div className="absolute inset-0" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 1.8, delay: 0.25, ease: EASE }}>
+                  <Image
+                    src="/images/photos/lab-scientists.webp"
+                    alt="Scientists working with a microscope in a research laboratory"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 40vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
+              </motion.div>
+
+              {/* Secondary image */}
+              <motion.div
+                initial={{ opacity: 0, y: 30, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 1, delay: 0.9, ease: EASE }}
+                className="absolute -left-2 sm:-left-14 -bottom-10 w-32 sm:w-48 aspect-square rounded-[28px] overflow-hidden ring-[6px] ring-white shadow-[0_24px_50px_-20px_rgba(7,27,54,0.45)]"
+              >
+                <Image src="/images/photos/tablets-blue.webp" alt="" fill sizes="200px" className="object-cover" />
+              </motion.div>
+
+              {/* Floating data card */}
+              <motion.div
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1, delay: 1.05, ease: EASE }}
+                className="absolute right-3 sm:-right-8 top-6 sm:top-10 w-48 sm:w-60 rounded-3xl glass-panel bg-white/95 p-4 shadow-[0_24px_60px_-24px_rgba(7,27,54,0.35)]"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Dissolution profile</p>
+                  <span className="text-[10px] font-semibold text-teal-dark bg-teal-light px-2 py-0.5 rounded-full">Illustrative</span>
+                </div>
+                <svg viewBox="0 0 100 64" className="mt-3 w-full h-16" aria-hidden="true">
+                  {[16, 32, 48].map((y) => (
+                    <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#E2E8F0" strokeWidth="0.6" strokeDasharray="2 2" />
+                  ))}
+                  <defs>
+                    <linearGradient id="hero-curve" x1="0" x2="1">
+                      <stop offset="0%" stopColor="#0A66C2" />
+                      <stop offset="100%" stopColor="#0D9488" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d={CURVE}
+                    fill="none"
+                    stroke="url(#hero-curve)"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.6, delay: 1.4, ease: "easeInOut" }}
+                  />
+                </svg>
+                <p className="mt-1 text-[22px] font-extrabold text-navy tracking-tight leading-none">
+                  94%<span className="ml-1.5 text-[11px] font-semibold text-slate-500">released at 30 min</span>
+                </p>
+              </motion.div>
+
+              {/* Location chip */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 1.2, ease: EASE }}
+                className="absolute right-4 sm:right-8 -bottom-6 flex items-center gap-3 rounded-2xl bg-navy text-white pl-3 pr-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,27,54,0.6)]"
+              >
+                <span className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                  <MapPin className="w-4 h-4 text-teal-300" />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold leading-tight">{companyStats.facilitiesInIndia} facilities in India</span>
+                  <span className="block text-[11px] text-slate-300">Offices in London &amp; Boston</span>
+                </span>
+              </motion.div>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
