@@ -41,7 +41,7 @@ Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open 
 
 | Route | Content |
 |-------|---------|
-| `/` | Home: hero, quality frameworks, about preview, product categories, why NovaCure, the original global network map (offices / supply network toggle), R&D process, stats, partner testimonials, insights, and an enquiry section. |
+| `/` | Home: hero ("Engineering the Future of Pharmaceutical Science.", R&D overview card and a stats bar), quality frameworks, about preview, product categories, why NovaCure, the original global network map (offices / supply network toggle), R&D process, stats, partner testimonials, insights, and an enquiry section. |
 | `/about` | Overview, company story (2008 to today), mission and vision, 6 core values, leadership team (8 text-only profile cards that open a detail dialog), milestones 2008–2026, 4 facilities in India, and the global network map (the same map component as the homepage). |
 | `/products` | Catalogue of 23 products in 7 categories. Search, filters for category, dosage form and therapeutic area (with counts), sorting, removable filter chips, and `?category=` deep links. |
 | `/products/[slug]` | Product overview, identification table, packaging and storage, documentation (downloadable PDF datasheet), related products, and an enquiry form pre-filled with the product. |
@@ -53,7 +53,7 @@ Set `NEXT_PUBLIC_SITE_URL` (or rely on Netlify's `URL`) so canonical URLs, Open 
 | `/legal/[slug]` | Demonstration disclaimer, privacy policy, terms of use, pharmacovigilance. |
 | `sitemap.xml`, `robots.txt` | Generated from the data files. |
 
-Navigation: Home, Company, Products, Research, Manufacturing, Global Presence, Insights, Contact. Desktop dropdowns open on hover and keyboard focus. The active page is highlighted; on `/about`, Global Presence takes over from Company while the map section is on screen. On mobile, a drawer with accordions closes on Esc and locks page scrolling.
+Navigation: Home, Company, Products, Research, Manufacturing, Global Presence, Insights, plus a Contact Us button. Desktop dropdowns open on hover and keyboard focus. The active page is highlighted; on `/about`, Global Presence takes over from Company while the map section is on screen. On mobile, a full-screen menu with numbered links and accordions closes on Esc and locks page scrolling.
 
 ---
 
@@ -78,7 +78,7 @@ src/
 │   └── datasheet-pdf.ts      # Dependency-free PDF writer for product datasheets
 └── components/
     ├── layout/               # Header, Footer
-    ├── sections/             # Homepage sections
+    ├── sections/             # Homepage sections (Hero + HeroArt: molecules, DNA helix, waves, orbit ring)
     ├── products/             # ProductCatalogue, ProductCard, ProductPack (SVG packs), CatalogueWithParams
     ├── forms/                # EnquiryForm, ContactFormWithParams
     ├── about/                # Timeline (scroll-driven milestone line)
@@ -127,6 +127,15 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 - **Shape:** `rounded-full` buttons and pills, 28–40px radius cards, `max-w-7xl` container.
 - **Motion (Framer Motion):** line-by-line hero headline (`AnimatedHeadline`), staggered hero content (`Stagger`), scroll reveals (`Reveal`: up, fade, left, right, scale, clip), image clip-path reveals with optional parallax (`RevealImage`), count-up statistics (`CountUp`), drawn connector lines (`DrawLine`), the scroll-progress milestone timeline, the research stepper and the animated product grid. Everything respects the reduced-motion setting, and count-ups render their final values on the server.
 - **Utilities in `globals.css`:** `text-gradient`, `text-gradient-light`, `bg-brand-gradient`, `bg-navy-glow`, `bg-sky-wash`, `fade-radial`, `fade-bottom` (Tailwind `@utility`, so they work with variants), the `.gradient-ring` hover hairline, plus the earlier `.glass`, `.glass-panel(-dark)`, `.bg-dot-grid(-dark)` helpers and `scroll-padding-top` for the fixed header.
+- **Backgrounds:** soft washes and glows only. The square grid-line pattern was removed site-wide; the faint dot pattern behind the original world map is kept.
+
+### Homepage hero
+
+- **Layout:** badge, three-line headline with "Pharmaceutical" in a lighter blue-to-teal gradient, subtitle and two buttons on the left; on the right, a lab photograph with a curved left edge, an R&D overview glass card and a tablets photo card; a full-width stats bar with icons below.
+- **Data:** the R&D card counts (development stages, therapeutic areas, pipeline programmes) are read from `src/data/research.ts`; the stats bar uses `companyStats` from `src/data/company.ts`.
+- **Artwork (`sections/HeroArt.tsx`):** SVG ball-and-stick molecules, a generated DNA helix, layered bottom waves and a tilted orbit ring whose lower arc passes in front of the photograph. All decorative and `aria-hidden`.
+- **Motion:** headline lines rise in, the photograph wipes in from the right, the orbit ring draws itself, its dots pulse, and the molecules and helix float gently. Stats count up. Floating and pulsing stop under reduced motion.
+- **Mobile:** text, buttons, image group and stats stack in order; the stats bar becomes rows, and the headline shrinks below 400px wide.
 
 ### Reusable components
 
@@ -155,6 +164,8 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 - **Forms are not connected to a backend.** Enquiry and newsletter forms validate input and show a demonstration confirmation only.
 - **No team photos:** leadership and research cards are intentionally text-only.
 - **Photography is illustrative:** most photos are from Unsplash (see credits below). Three lab and production images (`lab-scientists`, `research-analytical`, `filling-line`) are generated images and should be replaced with commissioned photography before real use.
+- **"Discover Our Story" links to the About page.** The hero mockup showed "Watch Our Story", but there is no company video.
+- **One photo repeats on the homepage:** `tablets-blue` is used in the hero tablets card and in the Tablets product-category card. A separate Unsplash photo by the same photographer was identified to replace it in the hero but has not been downloaded yet.
 - **Social links are placeholders** and are not rendered as links.
 - **Contact details are fictional:** emails use the reserved `.example` domain and phone numbers use ranges reserved for fiction.
 - **Global map:** the original map component (`sections/WorldMap.tsx`) is used on the homepage and on `/about`, with its own hard-coded pin positions and locations.
@@ -187,11 +198,9 @@ The site is hosted on Netlify. `netlify.toml` runs `npm run build` with the Next
 
 ---
 
-Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitDevStudio**
-
----
-
 ## Recent changes
+
+### 2.1 follow-ups
 
 - Restored the original homepage Global Network map section.
 - Leadership ("An international executive team") and research team ("The scientists behind our formulations") cards no longer show pictures.
@@ -212,6 +221,13 @@ Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitD
 - **Insights:** cover-style featured article and an editorial index; articles have an overlapping hero image, an "In this article" index and a drop cap.
 - **Contact, legal and 404:** hero with an office image and HQ card, framed enquiry form, office cards, a numbered legal reader and a new 404 page.
 - **Imagery:** ten Unsplash photos replace repeated or unsuitable images; three generated images with garbled text were removed.
-- Removed the square grid-line pattern from all section, hero, card, header and footer backgrounds for a cleaner look.
-- Redrew the bottle pack illustrations (oral liquids and tablet/softgel bottles): proper neck and shoulders, ridged caps, labels that fit inside the bottle, and a graduated dosing cup.
-- Rebuilt the homepage hero to the new mockup: "Engineering the Future of Pharmaceutical Science." headline, badge, curved lab photograph with an orbit ring, R&D overview card (counts read from the research data), tablet photo card, decorative molecules, DNA helix and waves, and a stats bar with icons (`sections/Hero.tsx`, `sections/HeroArt.tsx`).
+
+### 2.3: New homepage hero and refinements
+
+- **Homepage hero:** rebuilt to the new mockup, with the "Engineering the Future of Pharmaceutical Science." headline, a curved lab photograph with an orbit ring, an R&D overview card, a tablets photo card, decorative molecules, DNA helix and waves, and an icon stats bar (see "Homepage hero" above).
+- **Backgrounds:** removed the square grid-line pattern from all section, hero, card, header and footer backgrounds.
+- **Product packs:** redrew the bottle illustrations for oral liquids and tablet/softgel bottles, with a neck and shoulders, ridged caps, labels that fit inside the bottle, and a graduated dosing cup.
+
+---
+
+Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitDevStudio**
