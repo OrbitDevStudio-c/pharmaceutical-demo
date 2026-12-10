@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -42,3 +41,11 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# LinkedIn promo video and caption (local only)
+/linkdin/novacure-pharma-website-demo.mp4
+/linkdin/linkedin-caption.txt
+
+# Instagram reels and captions (local only)
+/insta-reels/
+config.bat
