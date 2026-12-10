@@ -191,7 +191,6 @@ export default function ManufacturingPage() {
 
       {/* Infrastructure */}
       <section id="infrastructure" className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
             <div className="lg:col-span-5">
@@ -294,7 +293,6 @@ export default function ManufacturingPage() {
 
       {/* Quality management */}
       <section id="quality" className="relative py-28 sm:py-36 bg-navy-glow text-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
             <div className="lg:col-span-5">
@@ -394,7 +392,6 @@ export default function ManufacturingPage() {
 
       {/* Standards */}
       <section id="standards" className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
             eyebrow="Certifications & standards"
@@ -468,7 +465,6 @@ export default function ManufacturingPage() {
         <Container>
           <Reveal variant="scale">
             <div className="relative rounded-[40px] overflow-hidden bg-navy-glow text-white p-10 sm:p-16">
-              <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-50" aria-hidden="true" />
               <MoleculeArt tone="dark" className="hidden md:block absolute -right-10 top-1/2 -translate-y-1/2 w-[380px] opacity-70" />
               <div className="relative max-w-2xl">
                 <Eyebrow tone="dark" className="mb-5">

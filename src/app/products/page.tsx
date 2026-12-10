@@ -81,7 +81,6 @@ export default function ProductsPage() {
       </section>
 
       <section className="relative py-28 sm:py-32 bg-navy-glow text-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
             <div className="lg:col-span-5">

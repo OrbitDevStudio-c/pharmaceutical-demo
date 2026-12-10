@@ -126,7 +126,7 @@ Brand tokens are defined in `@theme` in `src/app/globals.css` and used as Tailwi
 - **Type:** Inter. Large editorial headings (`tracking-[-0.03em]`, balanced wrapping), numbered eyebrows (`<Eyebrow index="01">`) and pretty-wrapped body text.
 - **Shape:** `rounded-full` buttons and pills, 28–40px radius cards, `max-w-7xl` container.
 - **Motion (Framer Motion):** line-by-line hero headline (`AnimatedHeadline`), staggered hero content (`Stagger`), scroll reveals (`Reveal`: up, fade, left, right, scale, clip), image clip-path reveals with optional parallax (`RevealImage`), count-up statistics (`CountUp`), drawn connector lines (`DrawLine`), the scroll-progress milestone timeline, the research stepper and the animated product grid. Everything respects the reduced-motion setting, and count-ups render their final values on the server.
-- **Utilities in `globals.css`:** `text-gradient`, `text-gradient-light`, `bg-brand-gradient`, `bg-navy-glow`, `bg-sky-wash`, `bg-grid-fine(-dark)`, `fade-radial`, `fade-bottom` (Tailwind `@utility`, so they work with variants), the `.gradient-ring` hover hairline, plus the earlier `.glass`, `.glass-panel(-dark)`, `.bg-dot-grid(-dark)` helpers and `scroll-padding-top` for the fixed header.
+- **Utilities in `globals.css`:** `text-gradient`, `text-gradient-light`, `bg-brand-gradient`, `bg-navy-glow`, `bg-sky-wash`, `fade-radial`, `fade-bottom` (Tailwind `@utility`, so they work with variants), the `.gradient-ring` hover hairline, plus the earlier `.glass`, `.glass-panel(-dark)`, `.bg-dot-grid(-dark)` helpers and `scroll-padding-top` for the fixed header.
 
 ### Reusable components
 
@@ -202,7 +202,7 @@ Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitD
 
 ### 2.2: Premium UI/UX overhaul
 
-- **Design system:** navy/ink palette, a selective blue-to-teal gradient for key phrases, editorial headings with numbered eyebrows, and new section backgrounds (sky wash, navy glow, fine grid).
+- **Design system:** navy/ink palette, a selective blue-to-teal gradient for key phrases, editorial headings with numbered eyebrows, and new section backgrounds (sky wash and navy glow).
 - **Header and footer:** floating pill header with mega menus and a full-screen mobile menu; the footer now has a statement band, a newsletter card and a large wordmark. The OrbitDevStudio credit is unchanged.
 - **Homepage:** animated hero with layered photography and a count-up stat row, a bento product grid, a sticky "Why NovaCure" section, a research stepper, a full-bleed statistics band, tabbed testimonials and a featured news layout.
 - **About:** editorial overview, a scroll-progress milestone timeline, alternating facility showcases with parallax, and refined text-only team cards.
@@ -212,3 +212,6 @@ Engineering Digital Excellence for Life Sciences · Crafted in India by **OrbitD
 - **Insights:** cover-style featured article and an editorial index; articles have an overlapping hero image, an "In this article" index and a drop cap.
 - **Contact, legal and 404:** hero with an office image and HQ card, framed enquiry form, office cards, a numbered legal reader and a new 404 page.
 - **Imagery:** ten Unsplash photos replace repeated or unsuitable images; three generated images with garbled text were removed.
+- Removed the square grid-line pattern from all section, hero, card, header and footer backgrounds for a cleaner look.
+- Redrew the bottle pack illustrations (oral liquids and tablet/softgel bottles): proper neck and shoulders, ridged caps, labels that fit inside the bottle, and a graduated dosing cup.
+- Rebuilt the homepage hero to the new mockup: "Engineering the Future of Pharmaceutical Science." headline, badge, curved lab photograph with an orbit ring, R&D overview card (counts read from the research data), tablet photo card, decorative molecules, DNA helix and waves, and a stats bar with icons (`sections/Hero.tsx`, `sections/HeroArt.tsx`).

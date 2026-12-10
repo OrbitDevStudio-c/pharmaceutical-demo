@@ -41,7 +41,6 @@ export default function ResearchInnovation() {
 
   return (
     <section id="research" className="relative py-28 sm:py-36 bg-sky-wash overflow-hidden">
-      <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
       <Container className="relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
           {/* Copy + stepper */}

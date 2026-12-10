@@ -55,7 +55,6 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-deep text-slate-400 pt-20 sm:pt-24 pb-8">
       <div className="absolute inset-0 bg-navy-glow opacity-80 pointer-events-none" aria-hidden="true" />
-      <div className="absolute inset-0 bg-grid-fine-dark opacity-40 fade-bottom pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent" aria-hidden="true" />
       <p
         className="absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 whitespace-nowrap text-[22vw] font-extrabold tracking-[-0.06em] leading-none text-white/[0.025] select-none pointer-events-none"

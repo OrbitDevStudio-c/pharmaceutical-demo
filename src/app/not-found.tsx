@@ -21,7 +21,6 @@ const suggestions = [
 export default function NotFound() {
   return (
     <section className="relative pt-40 pb-28 bg-sky-wash min-h-[80vh] overflow-hidden">
-      <div className="absolute inset-0 bg-grid-fine fade-radial opacity-70" aria-hidden="true" />
       <MoleculeArt className="hidden lg:block absolute -right-16 top-24 w-[420px] opacity-60" />
       <Container className="relative max-w-3xl text-center">
         <Eyebrow className="justify-center">Error 404</Eyebrow>

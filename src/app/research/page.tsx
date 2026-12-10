@@ -124,7 +124,6 @@ export default function ResearchPage() {
 
       {/* Capabilities */}
       <section id="capabilities" className="relative py-28 sm:py-36 bg-navy-glow overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
             tone="dark"
@@ -227,7 +226,6 @@ export default function ResearchPage() {
 
       {/* Lifecycle */}
       <section id="lifecycle" className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
             eyebrow="Drug development lifecycle"
@@ -301,7 +299,6 @@ export default function ResearchPage() {
 
       {/* Research team */}
       <section id="team" className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-50" aria-hidden="true" />
         <Container className="relative">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
             <SectionHeading

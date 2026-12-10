@@ -75,7 +75,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         className="relative pt-32 sm:pt-36 pb-20 overflow-hidden"
         style={{ background: `radial-gradient(60% 80% at 20% 40%, ${colors.soft} 0%, #ffffff 70%)` }}
       >
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-70" aria-hidden="true" />
         <Container className="relative">
           <Breadcrumbs
             items={[
@@ -91,7 +90,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 className="relative rounded-[36px] overflow-hidden border border-white shadow-[0_40px_90px_-40px_rgba(7,27,54,0.45)]"
                 style={{ background: `radial-gradient(70% 70% at 50% 45%, #ffffff 0%, ${colors.soft} 75%)` }}
               >
-                <div className="absolute inset-0 bg-grid-fine opacity-70 fade-radial" aria-hidden="true" />
                 <div
                   className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 rounded-full blur-3xl opacity-30"
                   style={{ backgroundColor: colors.main }}
@@ -301,7 +299,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Enquiry */}
       <section id="enquiry" className="relative py-24 sm:py-28 bg-slate-50 overflow-hidden scroll-mt-24">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">

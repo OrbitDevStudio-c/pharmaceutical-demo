@@ -101,7 +101,6 @@ export default function AboutPage() {
                   className="aspect-[16/11] rounded-[28px]"
                 />
                 <Reveal delay={0.1} className="relative rounded-[28px] bg-navy-glow text-white p-8 overflow-hidden">
-                  <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
                   <p className="relative text-[12px] font-bold uppercase tracking-[0.18em] text-teal-300">At a glance</p>
                   <dl className="relative mt-6 grid grid-cols-2 gap-x-6 gap-y-6">
                     {glance.map(({ icon: Icon, label, value }) => (
@@ -136,7 +135,6 @@ export default function AboutPage() {
 
       {/* Mission & vision */}
       <section className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <Reveal variant="scale" className="lg:col-span-7">
@@ -209,7 +207,6 @@ export default function AboutPage() {
 
       {/* Milestones */}
       <section id="milestones" className="relative py-28 sm:py-36 bg-navy-glow text-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fine-dark fade-bottom opacity-60" aria-hidden="true" />
         <Container className="relative">
           <SectionHeading
             tone="dark"
@@ -346,7 +343,6 @@ export default function AboutPage() {
         <Container>
           <Reveal variant="scale">
             <div className="relative rounded-[40px] bg-navy-glow text-white p-10 sm:p-16 overflow-hidden flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
-              <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
               <MoleculeArt tone="dark" className="hidden md:block absolute right-[28%] -bottom-16 w-[300px] opacity-40" />
               <div className="relative max-w-2xl">
                 <Eyebrow tone="dark" className="mb-5">

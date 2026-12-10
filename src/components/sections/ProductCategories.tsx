@@ -33,7 +33,6 @@ const layout: Record<CategorySlug, { span: string; image?: string; alt?: string 
 export default function ProductCategories() {
   return (
     <section id="products" className="relative py-28 sm:py-36 bg-slate-50 overflow-hidden">
-      <div className="absolute inset-0 bg-grid-fine fade-radial opacity-70" aria-hidden="true" />
       <Container className="relative">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
           <SectionHeading

@@ -83,7 +83,6 @@ export default function Testimonials() {
 
           <div className="lg:col-span-8">
             <Reveal variant="scale" className="relative h-full rounded-[36px] bg-sky-wash border border-slate-200/70 p-8 sm:p-14 overflow-hidden">
-              <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
               <Quote className="relative w-14 h-14 text-primary/15 fill-primary/10" />
               <div id="testimonial-panel" role="tabpanel" className="relative min-h-[260px] sm:min-h-[230px] flex flex-col">
                 <AnimatePresence mode="wait">

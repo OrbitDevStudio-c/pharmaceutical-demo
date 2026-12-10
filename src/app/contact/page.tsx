@@ -83,7 +83,6 @@ export default function ContactPage() {
       </PageHero>
 
       <section id="enquiry" className="relative py-24 sm:py-32 bg-slate-50 overflow-hidden scroll-mt-20">
-        <div className="absolute inset-0 bg-grid-fine fade-radial opacity-60" aria-hidden="true" />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <Reveal className="lg:col-span-7">

@@ -39,7 +39,6 @@ const reasons = [
 export default function WhyChooseUs() {
   return (
     <section id="why-choose-us" className="relative py-28 sm:py-36 bg-navy-glow text-white overflow-hidden">
-      <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-70" aria-hidden="true" />
 
       <Container className="relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">

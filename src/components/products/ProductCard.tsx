@@ -16,7 +16,6 @@ export default function ProductCard({ product }: { product: Product }) {
         className="relative aspect-[4/3] overflow-hidden"
         style={{ background: `radial-gradient(70% 70% at 50% 45%, #ffffff 0%, ${colors.soft} 70%, ${colors.soft} 100%)` }}
       >
-        <div className="absolute inset-0 bg-grid-fine opacity-60 fade-radial" aria-hidden="true" />
         <ProductPack
           product={product}
           transparent

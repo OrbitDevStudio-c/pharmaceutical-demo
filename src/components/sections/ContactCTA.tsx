@@ -13,7 +13,6 @@ export default function ContactCTA() {
 
       <Container className="relative z-10">
         <div className="bg-navy-glow text-white rounded-[40px] overflow-hidden shadow-[0_50px_100px_-40px_rgba(7,27,54,0.6)] relative">
-          <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-70 pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 p-6 sm:p-12 lg:p-16 relative z-10">
             <div className="lg:col-span-5 flex flex-col">

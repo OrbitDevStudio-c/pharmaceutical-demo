@@ -52,7 +52,6 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
     <>
       <article>
         <header className="relative pt-36 pb-40 sm:pb-48 bg-sky-wash overflow-hidden">
-          <div className="absolute inset-0 bg-grid-fine fade-radial opacity-70" aria-hidden="true" />
           <Container className="relative max-w-5xl">
             <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Insights", href: "/insights" }, { name: post.category }]} />
             <Stagger onMount className="mt-10">

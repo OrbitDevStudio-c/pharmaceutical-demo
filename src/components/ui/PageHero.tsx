@@ -45,7 +45,6 @@ export default function PageHero({
       )}
       {variant !== "image" && (
         <>
-          <div className={`absolute inset-0 fade-radial ${isDark ? "bg-grid-fine-dark" : "bg-grid-fine"}`} />
           {!aside && <MoleculeArt tone={tone} className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-[42%] w-[400px] xl:w-[460px]" />}
         </>
       )}

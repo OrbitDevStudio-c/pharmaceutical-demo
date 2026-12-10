@@ -128,7 +128,6 @@ export default function Header() {
                                 href={item.href}
                                 className="relative w-[210px] shrink-0 rounded-[20px] bg-navy-glow p-5 flex flex-col overflow-hidden group/feature"
                               >
-                                <span className="absolute inset-0 bg-grid-fine-dark opacity-60 fade-radial" aria-hidden="true" />
                                 <span className="relative text-[10px] font-bold uppercase tracking-[0.2em] text-teal-300">{item.name}</span>
                                 <span className="relative mt-3 text-[15px] font-bold leading-snug text-white">{item.feature.title}</span>
                                 <span className="relative mt-2 text-xs leading-relaxed text-slate-300">{item.feature.text}</span>
@@ -200,7 +199,6 @@ export default function Header() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[100] bg-navy-glow text-white flex flex-col xl:hidden"
           >
-            <div className="absolute inset-0 bg-grid-fine-dark opacity-50 fade-radial pointer-events-none" aria-hidden="true" />
             <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/10">
               <Link href="/" onClick={closeMobile} aria-label="NovaCure Pharma home">
                 <Logo compact tone="dark" />

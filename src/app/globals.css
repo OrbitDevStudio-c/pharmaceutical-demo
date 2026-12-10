@@ -119,21 +119,6 @@ p {
     radial-gradient(50% 50% at 0% 100%, rgba(240, 253, 250, 0.9) 0%, transparent 70%);
 }
 
-/* Fine engineering grid. */
-@utility bg-grid-fine {
-  background-image:
-    linear-gradient(rgba(20, 43, 69, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 43, 69, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility bg-grid-fine-dark {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
 /* Fades a background texture out towards the edges. */
 @utility fade-radial {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);

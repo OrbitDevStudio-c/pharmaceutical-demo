@@ -18,7 +18,6 @@ export default function Stats() {
       <Image src="/images/photos/microscope-qc.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-navy/90" />
       <div className="absolute inset-0 bg-navy-glow opacity-70" />
-      <div className="absolute inset-0 bg-grid-fine-dark fade-radial opacity-60" aria-hidden="true" />
 
       <Container className="relative">
         <Reveal y={16} className="max-w-2xl">

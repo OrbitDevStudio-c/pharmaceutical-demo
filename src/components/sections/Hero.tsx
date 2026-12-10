@@ -3,171 +3,186 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, FlaskConical, Globe, Package, Pill } from "lucide-react";
 import Container from "../ui/Container";
 import ButtonLink from "../ui/ButtonLink";
-import Eyebrow from "../ui/Eyebrow";
 import AnimatedHeadline from "../ui/AnimatedHeadline";
 import CountUp from "../ui/CountUp";
+import { Helix, Molecule, Orbit, Waves } from "./HeroArt";
 import { companyStats } from "@/data/company";
+import { lifecycle, pipeline, researchTherapeuticAreas } from "@/data/research";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 22 },
+const fadeUp = (delay: number, y = 22) => ({
+  initial: { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.9, delay, ease: EASE },
 });
 
-const stats = [
-  { value: companyStats.yearsOfOperation, suffix: "", label: "Years of formulation science" },
-  { value: companyStats.formulationsDeveloped, suffix: "+", label: "Formulations developed" },
-  { value: companyStats.partnerMarkets, suffix: "+", label: "Partner markets" },
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const overview = [
+  { value: pad(lifecycle.length), label: "Development Stages" },
+  { value: pad(researchTherapeuticAreas.length), label: "Therapeutic Areas" },
+  { value: pad(pipeline.length), label: "Pipeline Programmes" },
 ];
 
-/** Illustrative dissolution curve drawn in the floating data card. */
-const CURVE = "M0 58 C 14 56, 22 30, 38 20 S 70 8, 100 6";
+const stats = [
+  { icon: FlaskConical, value: companyStats.yearsOfOperation, suffix: "+", label: "Years of formulation science" },
+  { icon: Package, value: companyStats.formulationsDeveloped, suffix: "+", label: "Formulations developed" },
+  { icon: Globe, value: companyStats.partnerMarkets, suffix: "+", label: "Partner markets" },
+];
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-sky-wash pt-36 pb-20 sm:pt-44 lg:pb-28 min-h-[100svh] flex items-center">
-      <div className="absolute inset-0 bg-grid-fine fade-radial opacity-80" aria-hidden="true" />
-      <div className="absolute -top-40 -right-40 w-[720px] h-[720px] rounded-full bg-[radial-gradient(circle,rgba(22,119,216,0.16),transparent_65%)]" aria-hidden="true" />
-      <div className="absolute -bottom-48 -left-32 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12),transparent_65%)]" aria-hidden="true" />
+    <section
+      id="home"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#F5FAFF_0%,#EDF5FD_55%,#E6F1FB_100%)] pt-32 sm:pt-40 lg:pt-36 pb-24 sm:pb-28"
+    >
+      {/* Backdrop */}
+      <div className="absolute -top-48 right-[-12%] w-[860px] h-[860px] rounded-full bg-[radial-gradient(circle,rgba(22,119,216,0.14),transparent_62%)]" aria-hidden="true" />
+      <div className="absolute top-[30%] -left-40 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(125,195,240,0.18),transparent_65%)]" aria-hidden="true" />
+      <Molecule id="hero-mol-a" variant={1} className="hidden md:block absolute -left-16 top-[14%] w-[150px] opacity-40 blur-[2px]" />
+      <Molecule id="hero-mol-b" className="hidden md:block absolute -left-24 bottom-[14%] w-[240px] opacity-70 blur-[1.5px]" />
+      <Helix className="hidden lg:block absolute -right-10 bottom-[4%] h-[72%] rotate-[16deg] opacity-80" />
+      <Waves className="absolute inset-x-0 bottom-0 h-[150px] sm:h-[200px] w-full" />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-10 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-6 items-center">
           {/* Copy */}
-          <div className="lg:col-span-7">
-            <motion.div {...fadeUp(0)}>
-              <Eyebrow className="mb-7">Ahmedabad, India · Since 2008</Eyebrow>
-            </motion.div>
+          <div className="lg:col-span-7 xl:pr-4">
+            <motion.p
+              {...fadeUp(0, 14)}
+              className="inline-flex items-center gap-2.5 rounded-full border border-primary/15 bg-[#E3EFFC]/90 px-4 py-2 text-[13px] sm:text-sm font-semibold text-primary shadow-[0_6px_20px_-12px_rgba(10,102,194,0.5)]"
+            >
+              <span className="relative flex w-2 h-2" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-primary/60 motion-safe:animate-ping" />
+                <span className="relative w-2 h-2 rounded-full bg-primary" />
+              </span>
+              Innovating for a Healthier Tomorrow
+            </motion.p>
 
             <AnimatedHeadline
-              className="text-[3rem] sm:text-7xl lg:text-[4.1rem] xl:text-[5.1rem] font-extrabold tracking-[-0.045em] leading-[0.98] text-navy"
-              lines={["Advancing", <span key="g1" className="text-gradient">Pharmaceutical</span>, <span key="g2" className="text-gradient">Science.</span>]}
+              className="mt-7 text-[2.3rem] min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[3.35rem] xl:text-[3.85rem] font-extrabold tracking-[-0.04em] leading-[1.04] text-navy"
+              lines={[
+                "Engineering the Future",
+                <span key="g">
+                  of{" "}
+                  <span className="bg-[linear-gradient(95deg,#7EA6F7_0%,#3B82F6_28%,#1677D8_55%,#0D9488_100%)] bg-clip-text text-transparent">
+                    Pharmaceutical
+                  </span>
+                </span>,
+                "Science.",
+              ]}
             />
 
-            <motion.p {...fadeUp(0.45)} className="mt-8 text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-              Delivering healthcare possibilities.
-            </motion.p>
-            <motion.p {...fadeUp(0.55)} className="mt-4 text-[17px] sm:text-lg text-slate-600 leading-[1.7] max-w-xl">
-              NovaCure Pharma develops and manufactures oral, liquid and topical formulations, combining research-led product development,
-              quality-driven manufacturing and international partnerships.
+            <motion.p {...fadeUp(0.5)} className="mt-7 text-lg sm:text-xl text-slate-600 leading-[1.6] max-w-xl">
+              Research-driven formulations. Responsible manufacturing. Healthcare possibilities without boundaries.
             </motion.p>
 
-            <motion.div {...fadeUp(0.65)} className="mt-10 flex flex-col sm:flex-row gap-3.5">
+            <motion.div {...fadeUp(0.65)} className="mt-10 flex flex-col sm:flex-row gap-4">
               <ButtonLink href="/products" variant="gradient" size="lg" className="font-bold">
-                Explore Portfolio <ArrowRight className="w-4 h-4" />
+                Explore Our Portfolio <ArrowRight className="w-4 h-4" />
               </ButtonLink>
-              <ButtonLink href="/contact" variant="outline" size="lg" className="font-bold">
-                Partner With Us
+              <ButtonLink href="/about" variant="outline" size="lg" className="font-bold pl-3!">
+                <span className="w-7 h-7 rounded-full bg-brand-gradient text-white flex items-center justify-center" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+                Discover Our Story
               </ButtonLink>
             </motion.div>
-
-            <motion.dl {...fadeUp(0.8)} className="mt-14 grid grid-cols-3 max-w-xl divide-x divide-slate-200">
-              {stats.map((s, i) => (
-                <div key={s.label} className={`flex flex-col-reverse ${i === 0 ? "pr-4" : "px-4 sm:px-6"}`}>
-                  <dt className="mt-2 text-xs sm:text-[13px] font-medium text-slate-500 leading-snug">{s.label}</dt>
-                  <dd className="text-3xl sm:text-[2.5rem] font-extrabold tracking-[-0.03em] text-navy leading-none">
-                    <CountUp value={s.value} suffix={s.suffix} />
-                  </dd>
-                </div>
-              ))}
-            </motion.dl>
-
-            <motion.p {...fadeUp(0.9)} className="mt-8 text-xs text-slate-500">
-              Fictional demonstration company · Illustrative content only
-            </motion.p>
           </div>
 
           {/* Image composition */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-[480px] lg:max-w-none">
+          <div className="lg:col-span-5 lg:-mr-6 xl:-mr-14">
+            <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none aspect-[1.02/1]">
+              <Orbit layer="back" className="absolute -inset-[8%] w-[116%] h-[116%]" />
+
+              {/* Main photograph */}
               <motion.div
-                initial={{ clipPath: "inset(100% 0 0 0)" }}
-                animate={{ clipPath: "inset(0% 0 0 0)" }}
-                transition={{ duration: 1.3, delay: 0.25, ease: EASE }}
-                className="relative aspect-[4/5] rounded-[36px] overflow-hidden shadow-[0_40px_90px_-30px_rgba(7,27,54,0.45)]"
+                initial={{ clipPath: "inset(0 0 0 100%)" }}
+                animate={{ clipPath: "inset(0 0 0 0%)" }}
+                transition={{ duration: 1.4, delay: 0.25, ease: EASE }}
+                className="absolute left-[5%] right-0 top-0 bottom-[5%] overflow-hidden shadow-[0_40px_90px_-40px_rgba(10,60,120,0.55)]"
+                style={{ borderRadius: "36% 96px 64px 72px / 64% 96px 64px 72px" }}
               >
-                <motion.div className="absolute inset-0" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 1.8, delay: 0.25, ease: EASE }}>
+                <motion.div className="absolute inset-0" initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 2, delay: 0.25, ease: EASE }}>
                   <Image
                     src="/images/photos/lab-scientists.webp"
-                    alt="Scientists working with a microscope in a research laboratory"
+                    alt="Scientists working in a bright research laboratory"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 90vw, 40vw"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 90vw, 46vw"
+                    className="object-cover object-[60%_50%]"
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-[linear-gradient(200deg,rgba(255,255,255,0)_45%,rgba(214,234,252,0.35)_100%)]" />
+                <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/60" />
               </motion.div>
 
-              {/* Secondary image */}
-              <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 1, delay: 0.9, ease: EASE }}
-                className="absolute -left-2 sm:-left-14 -bottom-10 w-32 sm:w-48 aspect-square rounded-[28px] overflow-hidden ring-[6px] ring-white shadow-[0_24px_50px_-20px_rgba(7,27,54,0.45)]"
-              >
-                <Image src="/images/photos/tablets-blue.webp" alt="" fill sizes="200px" className="object-cover" />
-              </motion.div>
+              <Orbit layer="front" className="absolute -inset-[8%] w-[116%] h-[116%] pointer-events-none" />
 
-              {/* Floating data card */}
+              {/* R&D overview card */}
               <motion.div
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: 1.05, ease: EASE }}
-                className="absolute right-3 sm:-right-8 top-6 sm:top-10 w-48 sm:w-60 rounded-3xl glass-panel bg-white/95 p-4 shadow-[0_24px_60px_-24px_rgba(7,27,54,0.35)]"
+                {...fadeUp(0.95, 18)}
+                className="absolute left-0 top-[5%] w-[74%] sm:w-[340px] rounded-[24px] bg-white/80 backdrop-blur-xl border border-white p-4 sm:p-5 shadow-[0_24px_60px_-28px_rgba(10,60,120,0.45)]"
               >
-                <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Dissolution profile</p>
-                  <span className="text-[10px] font-semibold text-teal-dark bg-teal-light px-2 py-0.5 rounded-full">Illustrative</span>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="flex items-center gap-2 text-[15px] sm:text-base font-bold text-navy">
+                    <FlaskConical className="w-5 h-5 text-primary" aria-hidden="true" />
+                    R&amp;D Overview
+                  </p>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-white bg-[#5B9BEF] px-2.5 py-1 rounded-full">Illustrative</span>
                 </div>
-                <svg viewBox="0 0 100 64" className="mt-3 w-full h-16" aria-hidden="true">
-                  {[16, 32, 48].map((y) => (
-                    <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#E2E8F0" strokeWidth="0.6" strokeDasharray="2 2" />
+                <dl className="mt-3 sm:mt-4 grid grid-cols-3 divide-x divide-slate-200">
+                  {overview.map((o) => (
+                    <div key={o.label} className="flex flex-col-reverse items-center text-center px-1">
+                      <dt className="mt-1 text-[10px] sm:text-[11px] leading-tight text-slate-600">{o.label}</dt>
+                      <dd className="text-2xl sm:text-[2rem] font-extrabold tracking-[-0.02em] text-navy leading-none tabular-nums">{o.value}</dd>
+                    </div>
                   ))}
-                  <defs>
-                    <linearGradient id="hero-curve" x1="0" x2="1">
-                      <stop offset="0%" stopColor="#0A66C2" />
-                      <stop offset="100%" stopColor="#0D9488" />
-                    </linearGradient>
-                  </defs>
-                  <motion.path
-                    d={CURVE}
-                    fill="none"
-                    stroke="url(#hero-curve)"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.6, delay: 1.4, ease: "easeInOut" }}
-                  />
-                </svg>
-                <p className="mt-1 text-[22px] font-extrabold text-navy tracking-tight leading-none">
-                  94%<span className="ml-1.5 text-[11px] font-semibold text-slate-500">released at 30 min</span>
-                </p>
+                </dl>
               </motion.div>
 
-              {/* Location chip */}
+              {/* Secondary photograph */}
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 1.2, ease: EASE }}
-                className="absolute right-4 sm:right-8 -bottom-6 flex items-center gap-3 rounded-2xl bg-navy text-white pl-3 pr-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,27,54,0.6)]"
+                initial={{ opacity: 0, y: 26, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 1, delay: 1.05, ease: EASE }}
+                className="absolute left-0 bottom-0 w-[42%] aspect-[1.2/1] rounded-[26px] overflow-hidden border-[5px] border-white shadow-[0_28px_60px_-24px_rgba(10,60,120,0.55)]"
               >
-                <span className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
-                  <MapPin className="w-4 h-4 text-teal-300" />
-                </span>
-                <span>
-                  <span className="block text-sm font-bold leading-tight">{companyStats.facilitiesInIndia} facilities in India</span>
-                  <span className="block text-[11px] text-slate-300">Offices in London &amp; Boston</span>
+                <Image src="/images/photos/tablets-blue.webp" alt="" fill sizes="(max-width: 1024px) 40vw, 240px" className="object-cover object-[70%_40%]" />
+                <span className="absolute left-3 top-3 w-10 h-10 rounded-xl bg-primary/75 backdrop-blur-md text-white flex items-center justify-center ring-1 ring-white/50" aria-hidden="true">
+                  <Pill className="w-5 h-5" />
                 </span>
               </motion.div>
             </div>
           </div>
         </div>
+
+        {/* Stats bar */}
+        <motion.div {...fadeUp(1.1, 28)} className="relative mt-16 lg:mt-14">
+          <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 rounded-[28px] bg-white/75 backdrop-blur-xl border border-white px-6 sm:px-4 lg:px-10 py-3 sm:py-7 shadow-[0_30px_80px_-44px_rgba(10,60,120,0.45)]">
+            {stats.map((s) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.label} className="flex items-center gap-4 lg:gap-5 py-4 sm:py-0 sm:px-5 lg:px-8 sm:justify-center">
+                  <span className="w-14 h-14 lg:w-16 lg:h-16 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#E3F0FC_60%,#CFE5FA_100%)] shadow-[inset_0_-4px_10px_rgba(22,119,216,0.12),0_8px_20px_-12px_rgba(22,119,216,0.5)] flex items-center justify-center">
+                    <Icon className="w-7 h-7 lg:w-8 lg:h-8 text-primary" strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col-reverse">
+                    <dt className="mt-1 text-sm lg:text-[15px] text-slate-600 leading-snug">{s.label}</dt>
+                    <dd className="text-3xl lg:text-[2.6rem] font-extrabold tracking-[-0.03em] text-navy leading-none">
+                      <CountUp value={s.value} suffix={s.suffix} />
+                    </dd>
+                  </div>
+                </div>
+              );
+            })}
+          </dl>
+          <p className="mt-4 text-center text-xs text-slate-500">Fictional demonstration company · Illustrative content only</p>
+        </motion.div>
       </Container>
     </section>
   );

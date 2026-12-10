@@ -104,26 +104,77 @@ export default function ProductPack({ product, className = "", transparent = fal
         <g>
           {product.category === "oral-liquids" ? (
             <>
-              <rect x="94" y="22" width="52" height="18" rx="3" fill="#F8FAFC" stroke="#CBD5E1" />
-              <path d="M100 40 L140 40 L146 54 L146 150 Q146 156 140 156 L100 156 Q94 156 94 150 L94 54 Z" fill={`url(#${id}-amber)`} />
+              {/* child-resistant cap */}
+              <rect x="101" y="20" width="38" height="22" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" />
+              {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                <line key={i} x1={106 + i * 4.7} x2={106 + i * 4.7} y1="24" y2="38" stroke="#CBD5E1" strokeWidth="0.8" />
+              ))}
+              <rect x="101" y="38" width="38" height="4" rx="1" fill="#E2E8F0" />
+              {/* amber glass bottle with neck and shoulders */}
+              <path
+                d="M107 42 L133 42 L133 50 Q133 56 141 60 Q150 65 150 75 L150 148 Q150 156 142 156 L98 156 Q90 156 90 148 L90 75 Q90 65 99 60 Q107 56 107 50 Z"
+                fill={`url(#${id}-amber)`}
+              />
+              <rect x="95" y="66" width="4.5" height="84" rx="2.25" fill="#ffffff" opacity="0.22" />
             </>
           ) : (
             <>
-              <rect x="96" y="26" width="48" height="20" rx="4" fill={c.main} />
-              <path d="M92 46 L148 46 Q154 46 154 54 L154 148 Q154 156 146 156 L94 156 Q86 156 86 148 L86 54 Q86 46 92 46 Z" fill="#ffffff" stroke="#E2E8F0" />
+              {/* ridged coloured cap */}
+              <rect x="98" y="22" width="44" height="22" rx="4" fill={c.main} />
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <line key={i} x1={103 + i * 4.8} x2={103 + i * 4.8} y1="26" y2="40" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="0.8" />
+              ))}
+              {/* white HDPE bottle with shoulders */}
+              <path
+                d="M104 44 L136 44 L136 48 Q136 52 144 55 Q152 59 152 68 L152 148 Q152 156 144 156 L96 156 Q88 156 88 148 L88 68 Q88 59 96 55 Q104 52 104 48 Z"
+                fill={`url(#${id}-face)`}
+                stroke="#E2E8F0"
+              />
+              <rect x="93" y="62" width="4" height="88" rx="2" fill="#ffffff" opacity="0.9" />
             </>
           )}
-          <rect x="88" y="78" width="64" height="58" fill="#ffffff" stroke="#E2E8F0" />
-          <rect x="88" y="78" width="64" height="8" fill={c.main} />
-          <text x="94" y="102" fontSize="11" fontWeight="800" fill="#0F172A" {...brandFit(8)}>
-            {product.brand}
-          </text>
-          <text x="94" y="116" fontSize="7.5" fontWeight="800" fill={c.deep}>
-            {strength.length > 14 ? strength.slice(0, 14) + "…" : strength}
-          </text>
-          <text x="94" y="129" fontSize="5.5" fontWeight="700" fill="#64748B" letterSpacing="0.8">
-            NOVACURE PHARMA
-          </text>
+          {(() => {
+            const liquid = product.category === "oral-liquids";
+            const lx = liquid ? 92 : 90;
+            const lw = liquid ? 56 : 60;
+            const tx = lx + 5;
+            const maxText = lw - 10;
+            const brandSize = 10.5;
+            const brandWidth = product.brand.length * brandSize * 0.6;
+            const strengthText = strength.split(" (")[0];
+            const strengthSize = 6.5;
+            const strengthWidth = strengthText.length * strengthSize * 0.58;
+            return (
+              <>
+                <rect x={lx} y="80" width={lw} height="58" rx="2" fill="#ffffff" stroke="#E2E8F0" strokeWidth="0.6" />
+                <rect x={lx} y="80" width={lw} height="7" rx="2" fill={c.main} />
+                <rect x={lx} y="133" width={lw} height="5" fill={c.main} opacity="0.85" />
+                <text
+                  x={tx}
+                  y="102"
+                  fontSize={brandSize}
+                  fontWeight="800"
+                  fill="#0F172A"
+                  {...(brandWidth > maxText ? { textLength: maxText, lengthAdjust: "spacingAndGlyphs" as const } : {})}
+                >
+                  {product.brand}
+                </text>
+                <text
+                  x={tx}
+                  y="115"
+                  fontSize={strengthSize}
+                  fontWeight="800"
+                  fill={c.deep}
+                  {...(strengthWidth > maxText ? { textLength: maxText, lengthAdjust: "spacingAndGlyphs" as const } : {})}
+                >
+                  {strengthText}
+                </text>
+                <text x={tx} y="127" fontSize="5" fontWeight="700" fill="#64748B" letterSpacing="0.7">
+                  NOVACURE
+                </text>
+              </>
+            );
+          })()}
           {product.packStyle === "softgel" &&
             [0, 1, 2].map((i) => (
               <ellipse
@@ -139,7 +190,15 @@ export default function ProductPack({ product, className = "", transparent = fal
               />
             ))}
           {product.category === "oral-liquids" && (
-            <path d="M166 120 L196 120 L192 150 L170 150 Z" fill="#ffffff" opacity="0.85" stroke="#CBD5E1" />
+            <g>
+              {/* graduated dosing cup */}
+              <path d="M164 122 L196 122 L192.5 153 Q192.2 156 189 156 L171 156 Q167.8 156 167.5 153 Z" fill="#ffffff" opacity="0.92" stroke="#CBD5E1" strokeWidth="0.8" />
+              <path d="M166.8 140 L193.2 140 L192.5 153 Q192.2 156 189 156 L171 156 Q167.8 156 167.5 153 Z" fill="#D97706" opacity="0.28" />
+              {[128, 134, 140, 146].map((y) => (
+                <line key={y} x1="170" x2={y % 12 === 8 ? 178 : 175} y1={y} y2={y} stroke="#94A3B8" strokeWidth="0.6" />
+              ))}
+              <ellipse cx="180" cy="122" rx="16" ry="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.6" />
+            </g>
           )}
         </g>
       )}
