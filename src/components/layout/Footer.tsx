@@ -329,7 +329,7 @@ export default function Footer() {
       <GlowArc className="absolute -left-10 -bottom-6 w-[420px] sm:w-[600px] pointer-events-none" />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-10 pb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-10 pb-6">
           {/* Brand + statement */}
           <div className="lg:col-span-5 xl:col-span-4 flex flex-col">
             <Link href="/" className="flex items-center gap-3 w-fit" aria-label="NovaCure Pharma home">
@@ -380,86 +380,86 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Glass cards */}
-          <div className="lg:col-span-12 xl:col-span-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-5 content-start">
-            {/* Newsletter */}
-            <div className={glassCard}>
-              <div className="flex items-start gap-4">
-                <IconBadge>
-                  <Mail className="w-5 h-5" aria-hidden="true" />
-                </IconBadge>
-                <div>
-                  <p className="text-[15px] font-bold text-white leading-snug">Scientific insights newsletter</p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed">Quarterly articles on formulation science, quality and manufacturing.</p>
+          {/* Contact + offices: sits beside the link columns on wide screens, a horizontal card below them otherwise */}
+          <div className="lg:col-span-12 xl:col-span-3">
+            <div className={`${glassCard} grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-1 gap-x-10 gap-y-5 items-center`}>
+              <div>
+                <div className="flex items-center gap-4">
+                  <IconBadge>
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
+                  </IconBadge>
+                  <p className="text-[15px] font-bold text-white">Contact</p>
                 </div>
+                <ul className="mt-5 flex flex-col gap-3 text-[13px]">
+                  <li className="flex gap-2.5">
+                    <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span>{hq.address}</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <Mail className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span className="break-all">{hq.email}</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <Phone className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span>{offices[1].phone} (London)</span>
+                  </li>
+                </ul>
               </div>
-              {subscribed ? (
-                <p className="mt-5 flex items-start gap-2 text-sm text-emerald-400" role="status">
-                  <Check className="w-4 h-4 mt-0.5 shrink-0" />
-                  Demonstration only: {email} has not been subscribed and no email will be sent.
-                </p>
-              ) : (
-                <form onSubmit={handleSubscribe} className="relative mt-5">
-                  <label htmlFor="footer-email" className="sr-only">Email address</label>
-                  <input
-                    id="footer-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    placeholder="name@organisation.com"
-                    className="w-full bg-[#04101F]/70 border border-white/10 rounded-full py-3.5 pl-5 pr-14 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition"
-                  />
-                  <button
-                    type="submit"
-                    className="group absolute right-1.5 top-1.5 bottom-1.5 aspect-square rounded-full bg-brand-gradient text-white flex items-center justify-center cursor-pointer shadow-[0_6px_18px_-4px_rgba(22,119,216,0.8)] hover:brightness-110 transition"
-                    aria-label="Subscribe (demonstration)"
-                  >
-                    <span className="sr-only">Subscribe</span>
-                    <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </button>
-                </form>
-              )}
-            </div>
-
-            {/* Contact + offices */}
-            <div className={glassCard}>
-              <div className="flex items-center gap-4">
-                <IconBadge>
-                  <MapPin className="w-5 h-5" aria-hidden="true" />
-                </IconBadge>
-                <p className="text-[15px] font-bold text-white">Contact</p>
-              </div>
-              <ul className="mt-5 flex flex-col gap-3 text-[13px]">
-                <li className="flex gap-2.5">
-                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
-                  <span>{hq.address}</span>
-                </li>
-                <li className="flex gap-2.5">
-                  <Mail className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
-                  <span className="break-all">{hq.email}</span>
-                </li>
-                <li className="flex gap-2.5">
-                  <Phone className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
-                  <span>{offices[1].phone} (London)</span>
-                </li>
-              </ul>
-              <div className="mt-5">
+              <div>
                 <MiniMap />
+                <Link
+                  href="/contact"
+                  className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-teal-300 transition-colors"
+                >
+                  All offices
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
               </div>
-              <Link
-                href="/contact"
-                className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-teal-300 transition-colors"
-              >
-                All offices
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </div>
 
+        {/* Newsletter band */}
+        <div className={`${glassCard} flex flex-col md:flex-row md:items-center justify-between gap-5 md:gap-10`}>
+          <div className="flex items-start sm:items-center gap-4">
+            <IconBadge>
+              <Mail className="w-5 h-5" aria-hidden="true" />
+            </IconBadge>
+            <div>
+              <p className="text-[15px] font-bold text-white leading-snug">Scientific insights newsletter</p>
+              <p className="mt-1 text-[13px] leading-relaxed">Quarterly articles on formulation science, quality and manufacturing.</p>
+            </div>
+          </div>
+          {subscribed ? (
+            <p className="flex items-start gap-2 text-sm text-emerald-400 md:max-w-md" role="status">
+              <Check className="w-4 h-4 mt-0.5 shrink-0" />
+              Demonstration only: {email} has not been subscribed and no email will be sent.
+            </p>
+          ) : (
+            <form onSubmit={handleSubscribe} className="relative w-full md:max-w-md shrink-0">
+              <label htmlFor="footer-email" className="sr-only">Email address</label>
+              <input
+                id="footer-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="name@organisation.com"
+                className="w-full bg-[#04101F]/70 border border-white/10 rounded-full py-3.5 pl-5 pr-36 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition"
+              />
+              <button
+                type="submit"
+                className="group absolute right-1.5 top-1.5 bottom-1.5 px-5 rounded-full bg-brand-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-[0_6px_18px_-4px_rgba(22,119,216,0.8)] hover:brightness-110 transition"
+                aria-label="Subscribe (demonstration)"
+              >
+                Subscribe <Send className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </button>
+            </form>
+          )}
+        </div>
+
         {/* Disclaimer band */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-5 sm:p-6 flex gap-4">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-5 sm:p-6 flex gap-4">
           <span className="w-10 h-10 shrink-0 rounded-full bg-amber-300/10 border border-amber-300/25 flex items-center justify-center">
             <Info className="w-5 h-5 text-amber-300" aria-hidden="true" />
           </span>
